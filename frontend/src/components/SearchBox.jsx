@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { products, categories } from '../data/products.js'
 import { naira } from '../lib/config.js'
 import { SearchIcon } from './Icons.jsx'
+import { trackSearch } from '../lib/track.js'
 
 // Search bar with live suggestions (products, brands, categories).
 export default function SearchBox({ className = '', autoFocus = false, onDone }) {
@@ -38,7 +39,7 @@ export default function SearchBox({ className = '', autoFocus = false, onDone })
     const item = flat[active]
     if (item?.t === 'p') return go(`/product/${item.p.id}`)
     if (item?.t === 'cat') return go(`/shop?category=${item.c.slug}`)
-    if (q.trim()) go(`/shop?search=${encodeURIComponent(q.trim())}`)
+    if (q.trim()) { trackSearch(q.trim()); go(`/shop?search=${encodeURIComponent(q.trim())}`) }
   }
   function onKey(e) {
     if (e.key === 'ArrowDown') { e.preventDefault(); setActive((a) => Math.min(flat.length - 1, a + 1)) }

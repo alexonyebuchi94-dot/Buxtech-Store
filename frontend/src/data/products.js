@@ -112,3 +112,20 @@ export const testimonials = [
   { name: 'Tunde A.', quote: 'Best price I found for a USB-C hub anywhere online. Support replied the same day when I had a question.', location: 'Ibadan' },
   { name: 'Ifeoma K.', quote: 'The gaming keyboard is a beast. Exactly as described, delivery was fast and tracking actually worked.', location: 'Abuja' },
 ]
+
+// ---- Live catalog from the admin portal --------------------------------
+// The arrays above are replaced in place so every component sees the admin's data.
+const kindFor = (cat, sub) => (sub?.includes('parts') ? 'part' : sub?.includes('accessories') ? 'acc' : categories.find((c) => c.slug === cat)?.kind || 'gadget')
+const catKinds = { laptop: 'laptop', desktop: 'desktop', 'tech-gadgets': 'gadget', 'gaming-gadgets': 'gaming' }
+
+export function setCatalog({ products: live = [], categories: cats = [] }) {
+  if (cats.length) {
+    categories.splice(0, categories.length, ...cats.map((c) => ({ slug: c.slug, name: c.name, kind: catKinds[c.slug] || 'gadget', image: c.image || '', subs: c.subs || [] })))
+  }
+  const mapped = live.map((p, i) => {
+    const images = p.images?.length ? p.images : [0, 1, 2, 3].map((v) => art(p.name.split('·')[0].trim(), kindFor(p.category, p.sub), 195 + (i % 5) * 6, v))
+    return { ...p, images, image: images[0], keyFeatures: p.keyFeatures?.length ? p.keyFeatures : [`Brand: ${p.brand} · ${p.warranty} warranty`], featured: p.featured || p.popularity >= 88 }
+  })
+  products.splice(0, products.length, ...mapped)
+  brands.splice(0, brands.length, ...[...new Set(mapped.map((p) => p.brand).filter(Boolean))].sort())
+}

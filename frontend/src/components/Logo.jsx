@@ -1,4 +1,7 @@
+import { site } from '../lib/site.js'
+
 export default function Logo({ size = 32 }) {
+  if (site.store.logo) return <img src={site.store.logo} alt={site.store.name} width={size} height={size} style={{ width: size, height: size }} className="object-contain rounded" />
   return (
     <svg
       width={size}

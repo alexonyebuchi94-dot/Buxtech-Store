@@ -1,5 +1,6 @@
 import { API_BASE, DEMO, naira, VAT_RATE } from './config.js'
 import { fetchMyOrders } from '../api/orders.js'
+import { site } from './site.js'
 
 const KEY = 'bx_orders'
 const readLocal = () => { try { return JSON.parse(localStorage.getItem(KEY)) || [] } catch { return [] } }
@@ -73,28 +74,25 @@ export function demoAdvance(id) {
 // Customer-facing stage: Pending → Processing → Shipped → Delivered
 export const STAGES = ['Pending', 'Processing', 'Shipped', 'Delivered']
 export function stageIndex(o) {
-  if (o.status === 'delivered') return 3
-  if (o.status === 'shipped') return 2
-  if (o.status === 'paid') return 1
+  if (['delivered', 'returned'].includes(o.status)) return 3
+  if (['shipped', 'out-for-delivery'].includes(o.status)) return 2
+  if (['paid', 'confirmed', 'processing'].includes(o.status)) return 1
   return 0
 }
-export function stageLabel(o) {
-  if (o.status === 'cancelled') return 'Cancelled'
-  if (o.status === 'failed') return 'Payment Failed'
-  return STAGES[stageIndex(o)]
-}
+const LABELS = { pending: 'Pending', 'pay-on-delivery': 'Pending', paid: 'Processing', confirmed: 'Confirmed', processing: 'Processing', shipped: 'Shipped', 'out-for-delivery': 'Out for Delivery', delivered: 'Delivered', cancelled: 'Cancelled', returned: 'Returned', failed: 'Payment Failed' }
+export function stageLabel(o) { return LABELS[o.status] || STAGES[stageIndex(o)] }
 
 export function invoiceHtml(o) {
   const rows = (o.items || []).map((i) => `<tr><td>${i.name}</td><td style="text-align:center">${i.qty}</td><td style="text-align:right">${naira(i.price)}</td><td style="text-align:right">${naira(i.price * i.qty)}</td></tr>`).join('')
   const vat = o.vat ?? Math.round(((o.subtotal || 0) - (o.discount || 0)) * VAT_RATE)
   const line = (l, v) => `<tr><td colspan="3" style="text-align:right;color:#555">${l}</td><td style="text-align:right">${v}</td></tr>`
   return `<!doctype html><html><head><meta charset="utf-8"><title>Invoice ${o.id}</title><style>body{font-family:Arial,sans-serif;max-width:760px;margin:30px auto;padding:0 20px;color:#111}h1{margin:0;letter-spacing:3px}table{width:100%;border-collapse:collapse;margin-top:20px}th{background:#0A0E14;color:#00D9FF;padding:8px;text-align:left}td{padding:8px;border-bottom:1px solid #ddd}.tot td{font-weight:700;font-size:1.1em;border-top:2px solid #111}.top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #00D9FF;padding-bottom:14px}</style></head><body>
-<div class="top"><div><h1>BUXTECH</h1><div style="color:#555;font-size:13px">Lagos, Nigeria · buxtech27@gmail.com · 0812 359 0484</div></div><div style="text-align:right"><b>INVOICE</b><br>#${o.id}<br>${new Date(o.createdAt).toLocaleDateString('en-NG', { day: 'numeric', month: 'long', year: 'numeric' })}</div></div>
+<div class="top"><div><h1>${String(site.store.name).toUpperCase()}</h1><div style="color:#555;font-size:13px">${site.store.address} · ${site.store.email} · ${site.store.phone}</div></div><div style="text-align:right"><b>INVOICE</b><br>#${o.id}<br>${new Date(o.createdAt).toLocaleDateString('en-NG', { day: 'numeric', month: 'long', year: 'numeric' })}</div></div>
 <p><b>Bill to:</b><br>${o.customer?.name || ''}<br>${o.customer?.email || ''} · ${o.customer?.phone || ''}<br>${o.customer?.address || ''}, ${o.customer?.city || ''}, ${o.customer?.state || ''}</p>
 <table><tr><th>Item</th><th style="text-align:center">Qty</th><th style="text-align:right">Price</th><th style="text-align:right">Amount</th></tr>${rows}
 ${line('Subtotal', naira(o.subtotal))}${o.discount ? line(`Discount${o.promoCode ? ' (' + o.promoCode + ')' : ''}`, '−' + naira(o.discount)) : ''}${line('VAT (7.5%)', naira(vat))}${line('Delivery', naira(o.deliveryFee))}${o.pointsDiscount ? line('Loyalty points', '−' + naira(o.pointsDiscount)) : ''}
 <tr class="tot"><td colspan="3" style="text-align:right">TOTAL</td><td style="text-align:right">${naira(o.total)}</td></tr></table>
-<p style="color:#555;font-size:13px">Payment: ${o.paymentMethod === 'pay-on-delivery' ? 'Pay on delivery' : 'Paystack'} · Status: ${stageLabel(o)}<br>Thank you for shopping with BuxTech.</p></body></html>`
+<p style="color:#555;font-size:13px">Payment: ${o.paymentMethod === 'pay-on-delivery' ? 'Pay on delivery' : 'Paystack'}${o.shippingPayment === 'on-delivery' && o.shippingDue ? ' (delivery fee of ' + naira(o.shippingDue) + ' payable on delivery)' : ''} · Status: ${stageLabel(o)}<br>${o.trackingNumber ? 'Tracking number: ' + o.trackingNumber + '<br>' : ''}Thank you for shopping with ${site.store.name}.</p></body></html>`
 }
 
 export function downloadInvoice(o) {

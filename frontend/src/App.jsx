@@ -22,6 +22,18 @@ import Inbox from './pages/Inbox.jsx'
 import AdminLogin from './pages/AdminLogin.jsx'
 import AdminDashboard from './pages/AdminDashboard.jsx'
 import AdminProducts from './pages/AdminProducts.jsx'
+import AdminOrders from './pages/admin/AdminOrders.jsx'
+import AdminCategories from './pages/admin/AdminCategories.jsx'
+import AdminInventory from './pages/admin/AdminInventory.jsx'
+import AdminShipping from './pages/admin/AdminShipping.jsx'
+import AdminCustomers from './pages/admin/AdminCustomers.jsx'
+import AdminPayments from './pages/admin/AdminPayments.jsx'
+import AdminReviews from './pages/admin/AdminReviews.jsx'
+import AdminPromos from './pages/admin/AdminPromos.jsx'
+import AdminContent from './pages/admin/AdminContent.jsx'
+import AdminSupport from './pages/admin/AdminSupport.jsx'
+import AdminAnalytics from './pages/admin/AdminAnalytics.jsx'
+import AdminSettings from './pages/admin/AdminSettings.jsx'
 import PrivacyPolicy from './pages/legal/PrivacyPolicy.jsx'
 import ReturnsPolicy from './pages/legal/ReturnsPolicy.jsx'
 import TermsConditions from './pages/legal/TermsConditions.jsx'
@@ -62,6 +74,18 @@ export default function App() {
         <Route path="/admin" element={<AdminLogin />} />
         <Route path="/admin/dashboard" element={<AdminDashboard />} />
         <Route path="/admin/products" element={<AdminProducts />} />
+        <Route path="/admin/orders" element={<AdminOrders />} />
+        <Route path="/admin/categories" element={<AdminCategories />} />
+        <Route path="/admin/inventory" element={<AdminInventory />} />
+        <Route path="/admin/shipping" element={<AdminShipping />} />
+        <Route path="/admin/customers" element={<AdminCustomers />} />
+        <Route path="/admin/payments" element={<AdminPayments />} />
+        <Route path="/admin/reviews" element={<AdminReviews />} />
+        <Route path="/admin/promos" element={<AdminPromos />} />
+        <Route path="/admin/content" element={<AdminContent />} />
+        <Route path="/admin/support" element={<AdminSupport />} />
+        <Route path="/admin/analytics" element={<AdminAnalytics />} />
+        <Route path="/admin/settings" element={<AdminSettings />} />
       </Route>
     </Routes>
   )

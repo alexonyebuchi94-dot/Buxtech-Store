@@ -1,8 +1,9 @@
 import { API_BASE, DEMO } from '../lib/config.js'
 import { products } from '../data/products.js'
 
-// Reviews are stored in the browser (works with no server) and also sent to the
-// backend when it's available, so you can collect them centrally later.
+// Live site: reviews live on the server, are moderated in the admin portal, and show
+// the admin's reply. If the server can't be reached (or in the preview) they fall back
+// to the browser so the page still works.
 const KEY = 'bx_reviews'
 const day = 86400000
 const seeds = [
@@ -15,30 +16,43 @@ const seeds = [
   { id: 's7', productId: 'bx-002', name: 'Seyi A.', rating: 5, comment: 'Editing 4K is smooth. Genuine product with warranty card.', date: Date.now() - 25 * day },
   { id: 's8', productId: 'bx-036', name: 'Kelechi M.', rating: 4, comment: 'Hot-swap switches are a joy. Customer service was quick on WhatsApp.', date: Date.now() - 30 * day },
 ]
-
-function readLocal() {
-  try { return JSON.parse(localStorage.getItem(KEY)) || [] } catch { return [] }
-}
+const readLocal = () => { try { return JSON.parse(localStorage.getItem(KEY)) || [] } catch { return [] } }
 const enrich = (r) => ({ ...r, product: products.find((p) => p.id === r.productId) })
+const norm = (r) => ({ ...r, date: r.date || new Date(r.createdAt).getTime() })
+
+async function remote(path, opts) {
+  if (DEMO) return null
+  try {
+    const res = await fetch(`${API_BASE}/api/reviews${path}`, opts)
+    return res.ok ? await res.json() : null
+  } catch { return null }
+}
 
 export async function fetchReviews(productId) {
-  const list = [...readLocal(), ...seeds].filter((r) => r.productId === productId).sort((a, b) => b.date - a.date)
+  const r = await remote(`/${productId}`)
+  if (r) return { reviews: r.reviews.map(norm), rating: r.rating }
+  const list = [...readLocal(), ...seeds].filter((x) => x.productId === productId).sort((a, b) => b.date - a.date)
   const p = products.find((x) => x.id === productId)
-  const count = (p?.reviewCount || 0) + readLocal().filter((r) => r.productId === productId).length
-  const local = readLocal().filter((r) => r.productId === productId)
-  const average = p ? (p.rating * p.reviewCount + local.reduce((s, r) => s + r.rating, 0)) / Math.max(1, count) : 0
+  const local = readLocal().filter((x) => x.productId === productId)
+  const count = (p?.reviewCount || 0) + local.length
+  const average = p ? (p.rating * p.reviewCount + local.reduce((s, x) => s + x.rating, 0)) / Math.max(1, count) : 0
   return { reviews: list, rating: count ? { average, count } : null }
 }
 
 export async function fetchAllReviews() {
+  const r = await remote('')
+  if (r) return r.map(norm).map(enrich)
   return [...readLocal(), ...seeds].sort((a, b) => b.date - a.date).map(enrich)
 }
 
 export async function submitReview(productId, { name, rating, comment }) {
+  if (!DEMO) {
+    try {
+      const res = await fetch(`${API_BASE}/api/reviews/${productId}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, rating, comment }) })
+      if (res.ok) return await res.json()
+    } catch { /* offline — keep it in the browser below */ }
+  }
   const review = { id: `r${Date.now()}`, productId, name, rating, comment, date: Date.now() }
   localStorage.setItem(KEY, JSON.stringify([review, ...readLocal()]))
-  if (!DEMO) {
-    fetch(`${API_BASE}/api/reviews/${productId}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, rating, comment }) }).catch(() => {})
-  }
   return review
 }

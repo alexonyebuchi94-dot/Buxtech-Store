@@ -66,6 +66,21 @@ async function uploadOne(file) {
   return data.secure_url
 }
 
+// Upload any single image or video (MP4) to Cloudinary and return its URL.
+export async function uploadMedia(file) {
+  if (!CLOUD_NAME || !UPLOAD_PRESET) throw new Error('Uploads aren’t set up yet (Cloudinary not configured) — paste a URL instead.')
+  if (file.type.startsWith('video/')) {
+    if (file.size > 100 * 1024 * 1024) throw new Error('That video is over 100MB — please compress it first.')
+    const fd = new FormData()
+    fd.append('file', file); fd.append('upload_preset', UPLOAD_PRESET)
+    const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/video/upload`, { method: 'POST', body: fd })
+    const data = await res.json()
+    if (!res.ok) throw new Error(data.error?.message || 'Video upload failed')
+    return data.secure_url
+  }
+  return uploadOne(file)
+}
+
 export default function ImageUploader({ images = [], onChange }) {
   const [uploading, setUploading] = useState(false)
   const [uploadCount, setUploadCount] = useState({ done: 0, total: 0 })

@@ -1,13 +1,9 @@
 import { useEffect, useState } from 'react'
-
-const WORDS = [
-  'Faster.', 'Smarter.', 'Sharper.', 'Unplugged.', 'Limitless.', 'Next-Gen.', 'Powered Up.',
-  'Wired.', 'Always On.', 'Future-Proof.', 'Zero Lag.', 'Turbo.', 'Online.', 'Upgraded.',
-  'Boundless.', 'Hyper.', 'Genius.', 'In Sync.', 'Overclocked.', 'Ahead.',
-]
+import { site } from '../lib/site.js'
 
 // Random order, no repeat control: each tick picks any word at random.
 export default function RotatingWords({ className = '' }) {
+  const WORDS = site.content.rotatingWords?.length ? site.content.rotatingWords : ['Faster.']
   const [word, setWord] = useState(() => WORDS[Math.floor(Math.random() * WORDS.length)])
   const [tick, setTick] = useState(0)
   useEffect(() => {

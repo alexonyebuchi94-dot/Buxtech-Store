@@ -1,15 +1,15 @@
 import { Link } from 'react-router-dom'
 import Logo from './Logo.jsx'
 import TrustBadges from './TrustBadges.jsx'
-import { EMAIL, PHONE, WHATSAPP } from '../lib/config.js'
+import { site } from '../lib/site.js'
 
-const socials = [
-  { n: 'Instagram', h: 'https://www.instagram.com/' },
-  { n: 'Facebook', h: 'https://www.facebook.com/' },
-  { n: 'X / Twitter', h: 'https://x.com/' },
-  { n: 'TikTok', h: 'https://www.tiktok.com/' },
-  { n: 'WhatsApp', h: `https://wa.me/${WHATSAPP}` },
-]
+const socials = () => [
+  { n: 'Instagram', h: site.store.instagram },
+  { n: 'Facebook', h: site.store.facebook },
+  { n: 'X / Twitter', h: site.store.x },
+  { n: 'TikTok', h: site.store.tiktok },
+  { n: 'WhatsApp', h: `https://wa.me/${site.store.whatsapp}` },
+].filter((x) => x.h)
 
 export default function Footer() {
   return (
@@ -21,15 +21,13 @@ export default function Footer() {
             <Logo size={28} />
             BUX<span className="text-cyan">TECH</span>
           </div>
-          <p className="text-muted text-sm leading-relaxed mb-3 max-w-sm">
-            Your trusted home for laptops, desktops, tech gadgets and gaming gear. Genuine products, honest prices and support that actually answers — delivered across Nigeria.
-          </p>
+          <p className="text-muted text-sm leading-relaxed mb-3 max-w-sm">{site.content.footer}</p>
           <div className="text-muted text-xs space-y-1 mb-4">
-            <div><a href={`mailto:${EMAIL}`} className="hover:text-cyan">{EMAIL}</a></div>
-            <div><a href={`tel:${PHONE}`} className="hover:text-cyan">0812 359 0484</a></div>
+            <div><a href={`mailto:${site.store.email}`} className="hover:text-cyan">{site.store.email}</a></div>
+            <div><a href={`tel:${site.store.phone}`} className="hover:text-cyan">{site.store.phone}</a></div>
           </div>
           <div className="flex flex-wrap gap-2">
-            {socials.map((s) => (
+            {socials().map((s) => (
               <a key={s.n} href={s.h} target="_blank" rel="noopener noreferrer" className="border border-border rounded px-3 py-1.5 text-xs text-muted hover:text-cyan hover:border-cyan transition-colors">{s.n}</a>
             ))}
           </div>
@@ -75,7 +73,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-border py-6 text-center text-xs text-muted px-4">
-        © {new Date().getFullYear()} BuxTech. All rights reserved. · Power your world.
+        © {new Date().getFullYear()} {site.store.name}. All rights reserved. · Power your world.
       </div>
     </footer>
   )

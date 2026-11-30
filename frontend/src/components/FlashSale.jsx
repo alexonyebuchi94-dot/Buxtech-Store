@@ -15,8 +15,10 @@ export default function FlashSale({ onQuickView }) {
     const t = setInterval(() => setMs(msToMidnight()), 1000)
     return () => clearInterval(t)
   }, [])
-  const deals = products.filter((p) => p.oldPrice && p.stock > 0)
-    .sort((a, b) => (1 - b.price / b.oldPrice) - (1 - a.price / a.oldPrice))
+  const flagged = products.filter((p) => p.flags?.flashSale && p.stock > 0)
+  const deals = (flagged.length >= 2 ? flagged : products.filter((p) => p.oldPrice && p.stock > 0))
+    .sort((a, b) => (b.oldPrice ? 1 - b.price / b.oldPrice : 0) - (a.oldPrice ? 1 - a.price / a.oldPrice : 0))
+  if (deals.length === 0) return null
   // Deal of the day rotates by date
   const day = Math.floor(Date.now() / 86400000)
   const dotd = deals[day % deals.length]

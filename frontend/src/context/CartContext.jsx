@@ -1,9 +1,12 @@
 import { createContext, useContext, useState, useMemo, useEffect } from 'react'
+import { API_BASE, DEMO } from '../lib/config.js'
+import { trackCart } from '../lib/track.js'
+import { useAuth } from './AuthContext.jsx'
 
 const CartContext = createContext(null)
 const KEY = 'bx_cart'
 
-// Promo codes — edit freely. type: percent | fixed | freeship
+// Demo-only promo codes. On the live site codes come from the admin portal (Promo Codes). type: percent | fixed | freeship
 export const PROMOS = {
   BUX10: { type: 'percent', value: 10, label: '10% off your order' },
   WELCOME5: { type: 'percent', value: 5, label: '5% welcome discount' },
@@ -12,6 +15,7 @@ export const PROMOS = {
 }
 
 export function CartProvider({ children }) {
+  const { user } = useAuth()
   const [items, setItems] = useState(() => {
     try { return JSON.parse(localStorage.getItem(KEY))?.items || [] } catch { return [] }
   })
@@ -68,9 +72,18 @@ export function CartProvider({ children }) {
     setItems([]); setPromo(null); setUpdatedAt(null)
   }
 
-  function applyPromo(raw) {
+  async function applyPromo(raw) {
     const code = String(raw || '').trim().toUpperCase()
     if (!code) return { ok: false, msg: 'Enter a promo code' }
+    if (!DEMO) {
+      try {
+        const res = await fetch(`${API_BASE}/api/public/promo`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code, subtotal }) })
+        const data = await res.json()
+        if (!data.ok) return { ok: false, msg: data.error || 'That code isn’t valid' }
+        setPromo(data.promo)
+        return { ok: true, msg: `${data.promo.code} applied — ${data.promo.label}` }
+      } catch { return { ok: false, msg: 'Couldn’t check that code right now — please try again.' } }
+    }
     const p = PROMOS[code]
     if (!p) return { ok: false, msg: 'That code isn’t valid' }
     setPromo({ code, ...p })
@@ -82,12 +95,15 @@ export function CartProvider({ children }) {
   const itemCount = useMemo(() => items.reduce((s, i) => s + i.qty, 0), [items])
   const totalWeight = useMemo(() => items.reduce((s, i) => s + (i.weight || 0) * i.qty, 0), [items])
   const discount = useMemo(() => {
-    if (!promo) return 0
+    if (!promo || subtotal < (promo.minOrder || 0)) return 0
     if (promo.type === 'percent') return Math.round((subtotal * promo.value) / 100)
     if (promo.type === 'fixed') return Math.min(promo.value, subtotal)
     return 0
   }, [promo, subtotal])
-  const freeShip = promo?.type === 'freeship'
+  const freeShip = promo?.type === 'freeship' && subtotal >= (promo.minOrder || 0)
+
+  // Abandoned-cart tracking (admin Analytics)
+  useEffect(() => { trackCart(items, subtotal, user?.email) }, [items, user?.email]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <CartContext.Provider

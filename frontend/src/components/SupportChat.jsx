@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom'
 import { FAQS, answer } from '../lib/faq.js'
 import { products } from '../data/products.js'
 import { getOrder, stageLabel } from '../lib/orders.js'
-import { API_BASE, DEMO, WHATSAPP, naira } from '../lib/config.js'
+import { API_BASE, DEMO, naira } from '../lib/config.js'
+import { site } from '../lib/site.js'
 
 const HELLO = { from: 'bot', text: 'Hi, I’m BuxBot 🤖 — BuxTech’s AI assistant. Ask me about delivery, payment, returns, warranty or tracking an order. If I can’t solve it, I’ll hand you to a real person.' }
 const QUICK = ['Track my order', 'Delivery time', 'Return an item', 'Warranty', 'Talk to a human']
@@ -16,25 +17,54 @@ export default function SupportChat({ height = 'h-[26rem]' }) {
   const [misses, setMisses] = useState(0)
   const [busy, setBusy] = useState(false)
   const end = useRef(null)
+  const sid = useRef(sessionStorage.getItem('bx_chat_id') || null)
+  const seen = useRef(0) // how many server messages we've already shown
   useEffect(() => { end.current?.scrollIntoView({ block: 'nearest' }) }, [msgs])
 
-  const push = (m) => setMsgs((x) => [...x, m])
+  const push = (m) => { setMsgs((x) => [...x, m]); if (m.from === 'bot' && sid.current) sync([{ from: 'bot', text: m.text }]) }
+
+  // Mirror the conversation to the server so the team can read it and take over from the AI.
+  async function sync(messages, handoff = false) {
+    if (DEMO) return
+    try {
+      const res = await fetch(`${API_BASE}/api/public/chat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: sid.current, messages, handoff }) })
+      const d = await res.json()
+      sid.current = d.id; sessionStorage.setItem('bx_chat_id', d.id)
+      if (d.status === 'human' || d.status === 'resolved') setHuman(true)
+    } catch { /* offline: chat still works locally */ }
+  }
+  // Poll the server for replies from the team (also notices when an admin takes over from the AI)
+  useEffect(() => {
+    if (DEMO) return
+    const t = setInterval(async () => {
+      if (!sid.current) return
+      try {
+        const res = await fetch(`${API_BASE}/api/public/chat/${sid.current}?after=0`)
+        if (!res.ok) return
+        const d = await res.json()
+        if (d.status === 'human' || d.status === 'resolved') setHuman(true)
+        const fresh = d.messages.slice(seen.current)
+        if (fresh.length) { seen.current = d.messages.length; setMsgs((x) => [...x, ...fresh.map((m) => ({ from: 'agent', text: m.text }))]) }
+      } catch { /* retry next tick */ }
+    }, 4000)
+    return () => clearInterval(t)
+  }, [])
+
   const transcript = () => msgs.map((m) => `${m.from === 'user' ? 'Customer' : m.from === 'bot' ? 'BuxBot' : 'Agent'}: ${m.text}`).join('\n')
-  const waLink = () => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hello BuxTech, I need help.\n\n' + transcript().slice(-900))}`
+  const waLink = () => `https://wa.me/${site.store.whatsapp}?text=${encodeURIComponent('Hello BuxTech, I need help.\n\n' + transcript().slice(-900))}`
 
   function handoff(reason) {
     setHuman(true)
     push({ from: 'bot', text: reason || 'Connecting you to a human agent…' })
-    if (!DEMO) {
-      fetch(`${API_BASE}/api/contact`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: 'Live chat handoff', email: 'chat@buxtech.local', message: transcript() }) }).catch(() => {})
-    }
-    setTimeout(() => push({ from: 'agent', text: 'You’re in the human support queue. Keep typing here, or tap “Continue on WhatsApp” to chat with an agent right now — your conversation is attached so you don’t need to repeat yourself.' }), 900)
+    sync([], true)
+    setTimeout(() => push({ from: 'bot', text: 'You’re in the human support queue. An agent will reply right here — or tap “Continue on WhatsApp” to chat with someone now. Your conversation is attached so you don’t need to repeat yourself.' }), 900)
   }
 
   async function send(text) {
     const t = text.trim(); if (!t || busy) return
     setInput(''); push({ from: 'user', text: t })
-    if (human) { setTimeout(() => push({ from: 'agent', text: 'Thanks — an agent will reply shortly. For the fastest answer, continue on WhatsApp below.' }), 700); return }
+    if (human) { sync([{ from: 'user', text: t }]); return }
+    sync([{ from: 'user', text: t }])
     if (/human|agent|person|representative|real someone/i.test(t)) return handoff()
     setBusy(true)
     await new Promise((r) => setTimeout(r, 450))

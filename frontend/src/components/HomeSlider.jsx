@@ -2,20 +2,15 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { slideArt } from '../lib/placeholder.js'
 import { Play } from './Icons.jsx'
+import { site } from '../lib/site.js'
 
-// 5 video slides + 2 flyer slides. These are PLACEHOLDERS.
-// To use real media: set `src` on a slide (video file URL / image URL).
-const SLIDES = [
-  { type: 'video', title: 'Laptop Launch Week', sub: 'VIDEO 1 · PLACEHOLDER', hue: 200, src: '', to: '/shop?category=laptop' },
-  { type: 'video', title: 'Build Your Dream Desktop', sub: 'VIDEO 2 · PLACEHOLDER', hue: 255, src: '', to: '/shop?category=desktop' },
-  { type: 'flyer', title: 'Flash Sale · Up to 25% Off', sub: 'FLYER 1 · PLACEHOLDER', hue: 190, src: '', to: '/home#flash-sale' },
-  { type: 'video', title: 'Gadgets That Do More', sub: 'VIDEO 3 · PLACEHOLDER', hue: 175, src: '', to: '/shop?category=tech-gadgets' },
-  { type: 'video', title: 'Level Up Your Setup', sub: 'VIDEO 4 · PLACEHOLDER', hue: 285, src: '', to: '/shop?category=gaming-gadgets' },
-  { type: 'flyer', title: 'Free Delivery Over ₦150,000', sub: 'FLYER 2 · PLACEHOLDER', hue: 215, src: '', to: '/shipping-policy' },
-  { type: 'video', title: 'Unboxing: What’s New', sub: 'VIDEO 5 · PLACEHOLDER', hue: 230, src: '', to: '/shop' },
-]
+// Slides come from the admin portal (Website Content → Home slider).
+// With no media uploaded yet, a placeholder card is shown.
+const HUES = [200, 255, 190, 175, 285, 215, 230]
 
 export default function HomeSlider() {
+  const SLIDES = (site.content.slides || []).filter((s) => s && (s.src || s.title))
+  if (SLIDES.length === 0) return null
   const [i, setI] = useState(0)
   const [paused, setPaused] = useState(false)
   const touch = useRef(null)
@@ -25,7 +20,7 @@ export default function HomeSlider() {
     return () => clearInterval(t)
   }, [paused])
   const go = (n) => setI((n + SLIDES.length) % SLIDES.length)
-  const s = SLIDES[i]
+  const s = SLIDES[i % SLIDES.length]
 
   return (
     <section
@@ -37,11 +32,11 @@ export default function HomeSlider() {
     >
       <div className="relative rounded-xl overflow-hidden border border-border aspect-[16/9] sm:aspect-[21/8] bg-surface">
         {SLIDES.map((sl, idx) => (
-          <Link key={idx} to={sl.to} tabIndex={idx === i ? 0 : -1} className={`absolute inset-0 transition-opacity duration-700 ${idx === i ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+          <Link key={idx} to={sl.to || '/shop'} tabIndex={idx === i ? 0 : -1} className={`absolute inset-0 transition-opacity duration-700 ${idx === i ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
             {sl.src && sl.type === 'video' ? (
               <video src={sl.src} muted loop playsInline autoPlay className="w-full h-full object-cover" />
             ) : (
-              <img src={sl.src || slideArt(sl.title, sl.sub, sl.hue, sl.type)} alt={sl.title} className="w-full h-full object-cover" />
+              <img src={sl.src || slideArt(sl.title, sl.sub || '', HUES[idx % HUES.length], sl.type)} alt={sl.title} className="w-full h-full object-cover" />
             )}
           </Link>
         ))}

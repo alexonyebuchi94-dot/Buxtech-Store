@@ -42,6 +42,9 @@ export default function ProductCard({ product, onQuickView }) {
         </Link>
         <div className="absolute top-2 left-2 flex flex-col gap-1 items-start">
           {off > 0 && <span className="bg-cyan text-base text-[10px] font-bold px-2 py-0.5 rounded">-{off}%</span>}
+          {product.flags?.flashSale && <span className="bg-amber-400 text-[#0A0E14] text-[10px] font-bold px-2 py-0.5 rounded">⚡ FLASH SALE</span>}
+          {product.flags?.isNew && <span className="bg-violet text-white text-[10px] font-bold px-2 py-0.5 rounded">NEW</span>}
+          {product.flags?.bestSeller && <span className="bg-ink text-base text-[10px] font-bold px-2 py-0.5 rounded">BEST SELLER</span>}
           {out && <span className="bg-red-500/90 text-white text-[10px] font-bold px-2 py-0.5 rounded">OUT OF STOCK</span>}
         </div>
         <div className="absolute top-2 right-2 flex flex-col gap-1.5">
