@@ -19,9 +19,9 @@ export default function Reviews() {
     e.preventDefault()
     if (!form.rating) return
     setStatus('sending')
-    await submitReview(form.productId, { name: form.name, rating: form.rating, comment: form.comment })
-    setForm({ ...form, name: '', rating: 0, comment: '' }); setStatus('sent'); load()
-    setTimeout(() => setStatus('idle'), 2500)
+    const saved = await submitReview(form.productId, { name: form.name, rating: form.rating, comment: form.comment })
+    setForm({ ...form, name: '', rating: 0, comment: '' }); setStatus(saved?.moderated ? 'moderated' : 'sent'); load()
+    setTimeout(() => setStatus('idle'), 4000)
   }
 
   return (
@@ -50,6 +50,7 @@ export default function Reviews() {
           <button disabled={!form.rating || status === 'sending'} className="w-full bg-cyan text-base font-semibold py-3 rounded shadow-glow disabled:opacity-50">{status === 'sending' ? 'Submitting…' : 'Submit review'}</button>
           {!form.rating && <p className="text-xs text-muted">Pick a star rating to submit.</p>}
           {status === 'sent' && <p className="text-cyan text-sm">Thank you — your review is live! ✓</p>}
+          {status === 'moderated' && <p className="text-cyan text-sm">Thank you! Your review will appear once our team approves it.</p>}
         </form>
 
         <div className="space-y-4">
@@ -60,6 +61,7 @@ export default function Reviews() {
                 <StarRating value={r.rating} size={14} />
               </div>
               {r.comment && <p className="text-muted text-sm leading-relaxed mb-3">{r.comment}</p>}
+              {r.reply && <p className="text-sm mb-3 pl-3 border-l-2 border-cyan text-ink"><span className="text-cyan text-xs font-mono-price block">REPLY FROM BUXTECH</span>{r.reply}</p>}
               <div className="flex justify-between text-xs text-muted">
                 {r.product ? <Link to={`/product/${r.product.id}`} className="text-cyan hover:underline truncate max-w-[70%]">{r.product.name}</Link> : <span />}
                 <span>{new Date(r.date).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' })}</span>

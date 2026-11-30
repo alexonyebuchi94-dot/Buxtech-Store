@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useCart } from '../context/CartContext.jsx'
 import { naira, VAT_RATE } from '../lib/config.js'
-import { NIGERIAN_STATES, getDeliveryFee, deliveryEstimate, FREE_SHIPPING_OVER, HEAVY_ORDER_KG } from '../lib/shipping.js'
+import { NIGERIAN_STATES, getDeliveryFee, deliveryEstimate, freeShippingOver, HEAVY_ORDER_KG } from '../lib/shipping.js'
 import SEO from '../components/SEO.jsx'
 
 export default function Cart() {
@@ -26,11 +26,11 @@ export default function Cart() {
   const vat = Math.round(taxable * VAT_RATE)
   const delivery = shipState ? getDeliveryFee(shipState, totalWeight, subtotal, freeShip) : null
   const total = taxable + vat + (delivery ?? 0)
-  const toFree = Math.max(0, FREE_SHIPPING_OVER - subtotal)
+  const toFree = Math.max(0, freeShippingOver() - subtotal)
 
-  function submitPromo(e) {
+  async function submitPromo(e) {
     e.preventDefault()
-    setMsg(applyPromo(code)); setCode('')
+    setMsg(await applyPromo(code)); setCode('')
   }
 
   return (
@@ -86,7 +86,7 @@ export default function Cart() {
             </select>
             {shipState && <p className="text-xs text-cyan mt-1">Delivery to {shipState}: {delivery === 0 ? 'FREE' : naira(delivery)} · arrives {deliveryEstimate(shipState)}</p>}
             {totalWeight > HEAVY_ORDER_KG && <p className="text-xs text-amber-400 mt-1">Heavy order ({totalWeight.toFixed(1)}kg) — we may call to confirm delivery arrangements.</p>}
-            {toFree > 0 && !freeShip && <p className="text-xs text-muted mt-1">Add {naira(toFree)} more for free delivery.</p>}
+            {freeShippingOver() > 0 && toFree > 0 && !freeShip && <p className="text-xs text-muted mt-1">Add {naira(toFree)} more for free delivery.</p>}
           </div>
 
           <div className="border-t border-border pt-4 space-y-2 text-sm">

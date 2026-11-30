@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import SupportChat from '../components/SupportChat.jsx'
 import SEO from '../components/SEO.jsx'
-import { API_BASE, DEMO, EMAIL, PHONE, WHATSAPP } from '../lib/config.js'
+import { API_BASE, DEMO } from '../lib/config.js'
+import { site } from '../lib/site.js'
 
 export default function CustomerService() {
   const [form, setForm] = useState({ name: '', email: '', orderId: '', topic: 'Order help', message: '' })
@@ -14,7 +15,7 @@ export default function CustomerService() {
     e.preventDefault(); setStatus('sending')
     try {
       if (!DEMO) {
-        const res = await fetch(`${API_BASE}/api/contact`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: form.name, email: form.email, message: `[${form.topic}]${form.orderId ? ` Order ${form.orderId}` : ''}\n\n${form.message}` }) })
+        const res = await fetch(`${API_BASE}/api/contact`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: form.name, email: form.email, topic: form.topic, orderId: form.orderId, message: form.message }) })
         if (!res.ok) throw new Error()
       }
       setStatus('sent'); setForm({ name: '', email: '', orderId: '', topic: 'Order help', message: '' })
@@ -25,7 +26,7 @@ export default function CustomerService() {
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14">
       <SEO title="Customer Service — BuxTech" description="Get help fast: AI assistant, live human chat, WhatsApp, phone and a follow-up form." path="/customer-service" />
       <h1 className="font-display text-4xl sm:text-5xl text-ink mb-3 tracking-wide">CUSTOMER SERVICE</h1>
-      <p className="text-muted mb-10 max-w-2xl">Start with our AI assistant for instant answers. If it can’t solve your problem, it hands you straight to a real person.</p>
+      <p className="text-muted mb-10 max-w-2xl">{site.content.customerService.intro}{site.content.customerService.hours && <span className="block mt-2 text-cyan text-sm">{site.content.customerService.hours}</span>}</p>
 
       <div className="grid lg:grid-cols-2 gap-8">
         <div>
@@ -37,14 +38,14 @@ export default function CustomerService() {
           <div>
             <h2 className="font-display text-lg text-ink mb-3">2 · TALK TO A HUMAN</h2>
             <div className="grid sm:grid-cols-3 gap-3">
-              <a href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hello BuxTech, I need help with…')}`} target="_blank" rel="noopener noreferrer" className="border border-[#25D366]/50 rounded-lg p-4 hover:bg-[#25D366]/10 transition-colors">
+              <a href={`https://wa.me/${site.store.whatsapp}?text=${encodeURIComponent('Hello BuxTech, I need help with…')}`} target="_blank" rel="noopener noreferrer" className="border border-[#25D366]/50 rounded-lg p-4 hover:bg-[#25D366]/10 transition-colors">
                 <div className="text-ink font-medium text-sm">WhatsApp</div><div className="text-muted text-xs mt-1">Chat with an agent</div>
               </a>
-              <a href={`tel:${PHONE}`} className="border border-border rounded-lg p-4 hover:border-cyan transition-colors">
-                <div className="text-ink font-medium text-sm">Call us</div><div className="text-cyan font-mono-price text-xs mt-1">0812 359 0484</div>
+              <a href={`tel:${site.store.phone}`} className="border border-border rounded-lg p-4 hover:border-cyan transition-colors">
+                <div className="text-ink font-medium text-sm">Call us</div><div className="text-cyan font-mono-price text-xs mt-1">{site.store.phone}</div>
               </a>
-              <a href={`mailto:${EMAIL}`} className="border border-border rounded-lg p-4 hover:border-cyan transition-colors">
-                <div className="text-ink font-medium text-sm">Email</div><div className="text-muted text-xs mt-1 break-all">{EMAIL}</div>
+              <a href={`mailto:${site.store.email}`} className="border border-border rounded-lg p-4 hover:border-cyan transition-colors">
+                <div className="text-ink font-medium text-sm">Email</div><div className="text-muted text-xs mt-1 break-all">{site.store.email}</div>
               </a>
             </div>
           </div>

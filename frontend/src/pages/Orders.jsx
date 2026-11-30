@@ -8,9 +8,9 @@ import SEO from '../components/SEO.jsx'
 const badge = (o) => {
   const l = stageLabel(o)
   if (l === 'Delivered') return 'text-green-400 border-green-400/40'
-  if (l === 'Shipped') return 'text-violet border-violet/40'
-  if (l === 'Processing') return 'text-cyan border-cyan/40'
-  if (l === 'Cancelled' || l === 'Payment Failed') return 'text-red-400 border-red-400/40'
+  if (l === 'Shipped' || l === 'Out for Delivery') return 'text-violet border-violet/40'
+  if (l === 'Processing' || l === 'Confirmed') return 'text-cyan border-cyan/40'
+  if (l === 'Cancelled' || l === 'Returned' || l === 'Payment Failed') return 'text-red-400 border-red-400/40'
   return 'text-amber-400 border-amber-400/40'
 }
 
@@ -36,8 +36,8 @@ function OrderCard({ order, onChange, defaultOpen = false }) {
   const [reason, setReason] = useState('')
   const [busy, setBusy] = useState(false)
   const [note, setNote] = useState('')
-  const canCancel = ['pending', 'pay-on-delivery', 'paid'].includes(order.status)
-  const canReturn = order.status === 'delivered' && !order.returnRequested
+  const canCancel = ['pending', 'pay-on-delivery', 'paid', 'confirmed', 'processing'].includes(order.status)
+  const canReturn = order.status === 'delivered' && !order.returnRequested && !order.returnRequest
 
   async function submit() {
     setBusy(true); setNote('')
@@ -75,8 +75,10 @@ function OrderCard({ order, onChange, defaultOpen = false }) {
               </div>
             ))}
           </div>
-          {order.customer && <div className="text-xs text-muted">Delivering to: {order.customer.address}, {order.customer.city}, {order.customer.state}</div>}
-          {order.returnRequested && <div className="text-xs text-amber-400">Return requested — our team will contact you within 24 hours.</div>}
+          {order.trackingNumber && <div className="text-sm text-ink">Tracking number: <span className="font-mono-price text-cyan">{order.trackingNumber}</span></div>}
+          {order.customer && <div className="text-xs text-muted">{order.shippingMethod === 'pickup' ? 'Store pickup' : `Delivering to: ${order.customer.address}, ${order.customer.city}, ${order.customer.state}`}</div>}
+          {(order.returnRequested || order.returnRequest) && <div className="text-xs text-amber-400">Return {order.returnRequest?.status || 'requested'}{order.returnRequest?.note ? ` — ${order.returnRequest.note}` : ' — our team will contact you within 24 hours.'}</div>}
+          {order.refund && <div className="text-xs text-green-400">Refund of {naira(order.refund.amount)} issued.</div>}
         </div>
       )}
 

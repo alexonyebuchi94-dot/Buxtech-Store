@@ -5,6 +5,7 @@ import { naira } from '../lib/config.js'
 import ProductCard from '../components/ProductCard.jsx'
 import QuickView from '../components/QuickView.jsx'
 import SEO from '../components/SEO.jsx'
+import { trackSearch } from '../lib/track.js'
 
 const MAX_PRICE = Math.ceil(Math.max(...products.map((p) => p.price)) / 100000) * 100000
 const SORTS = [
@@ -135,7 +136,7 @@ export default function Shop() {
       {/* Search + sort bar */}
       <div className="flex flex-col sm:flex-row gap-3 mb-6">
         <input
-          type="search" value={searchQuery} onChange={(e) => setParam('search', e.target.value)} placeholder="Search all products…" aria-label="Search products"
+          type="search" value={searchQuery} onChange={(e) => { setParam('search', e.target.value); trackSearch(e.target.value) }} placeholder="Search all products…" aria-label="Search products"
           className="flex-1 bg-surface border border-border rounded px-4 py-2.5 text-sm text-ink placeholder:text-muted focus:border-cyan outline-none"
         />
         <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort products" className="bg-surface border border-border rounded px-3 py-2.5 text-sm text-ink focus:border-cyan outline-none">

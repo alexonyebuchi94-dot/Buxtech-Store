@@ -1,268 +1,88 @@
-import { useEffect, useState } from 'react'
-import { useNavigate, Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
+import { naira } from '../lib/config.js'
+import { stageLabel } from '../lib/orders.js'
+import { Card, PageHeader, Stat, Loading, useLoad, Badge, Btn, Empty } from '../admin/ui.jsx'
+import { statusTone } from './admin/AdminOrders.jsx'
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'
-
-function formatNaira(amount) {
-  return `₦${amount.toLocaleString('en-NG')}`
-}
-
-const statusColor = {
-  pending: 'text-muted border-border',
-  'pay-on-delivery': 'text-amber-400 border-amber-400/40',
-  paid: 'text-cyan border-cyan/40',
-  shipped: 'text-violet-400 border-violet-400/40',
-  delivered: 'text-green-400 border-green-400/40',
-  cancelled: 'text-red-400 border-red-400/40',
-  failed: 'text-red-400 border-red-400/40',
-}
-
-const statusLabel = {
-  pending: 'Pending',
-  'pay-on-delivery': 'Pay on Delivery',
-  paid: 'Paid',
-  shipped: 'Shipped',
-  delivered: 'Delivered',
-  cancelled: 'Cancelled',
-  failed: 'Failed',
+function SalesChart({ data }) {
+  const max = Math.max(1, ...data.map((d) => d.sales))
+  const W = 700, H = 220, pad = 28, bw = (W - pad * 2) / data.length
+  return (
+    <div className="overflow-x-auto">
+      <svg viewBox={`0 0 ${W} ${H + 24}`} className="w-full min-w-[520px]" role="img" aria-label="Sales for the last 14 days">
+        {[0, 0.5, 1].map((t) => <line key={t} x1={pad} x2={W - pad} y1={H - t * (H - 20)} y2={H - t * (H - 20)} stroke="rgb(var(--c-border))" strokeDasharray="3 4" />)}
+        {data.map((d, i) => {
+          const h = (d.sales / max) * (H - 20)
+          return (
+            <g key={d.date}>
+              <rect x={pad + i * bw + 5} y={H - h} width={bw - 10} height={Math.max(h, 1)} rx="4" fill="rgb(var(--c-cyan))" opacity={d.sales ? 0.9 : 0.25}><title>{`${d.date}: ${naira(d.sales)} · ${d.orders} order(s)`}</title></rect>
+              <text x={pad + i * bw + bw / 2} y={H + 16} textAnchor="middle" fontSize="10" fill="rgb(var(--c-muted))">{d.date.slice(8)}</text>
+            </g>
+          )
+        })}
+        <text x={pad} y="12" fontSize="10" fill="rgb(var(--c-muted))">{naira(max)}</text>
+      </svg>
+    </div>
+  )
 }
 
 export default function AdminDashboard() {
-  const [orders, setOrders] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
-  const [showUnseenOnly, setShowUnseenOnly] = useState(false)
-  const navigate = useNavigate()
-
-  const adminKey = sessionStorage.getItem('buxtech_admin_key')
-
-  useEffect(() => {
-    if (!adminKey) {
-      navigate('/admin')
-      return
-    }
-    fetchOrders()
-  }, [])
-
-  async function fetchOrders() {
-    setLoading(true)
-    try {
-      const res = await fetch(`${API_BASE}/api/orders/admin/all`, {
-        headers: { 'x-admin-key': adminKey },
-      })
-      if (!res.ok) throw new Error('Session expired')
-      const data = await res.json()
-      setOrders(data)
-    } catch (err) {
-      setError(err.message)
-      sessionStorage.removeItem('buxtech_admin_key')
-      navigate('/admin')
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  function logout() {
-    sessionStorage.removeItem('buxtech_admin_key')
-    navigate('/admin')
-  }
-
-  async function updateStatus(orderId, status) {
-    try {
-      const res = await fetch(`${API_BASE}/api/orders/${orderId}/status`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json', 'x-admin-key': adminKey },
-        body: JSON.stringify({ status }),
-      })
-      if (!res.ok) throw new Error('Failed to update')
-      await fetchOrders()
-    } catch {
-      setError('Could not update order status')
-    }
-  }
-
-  async function toggleSeen(orderId, seen) {
-    try {
-      const res = await fetch(`${API_BASE}/api/orders/${orderId}/seen`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json', 'x-admin-key': adminKey },
-        body: JSON.stringify({ seen }),
-      })
-      if (!res.ok) throw new Error('Failed to update')
-      await fetchOrders()
-    } catch {
-      setError('Could not update order')
-    }
-  }
-
-  function cancelOrder(orderId) {
-    if (!window.confirm('Cancel this order? The customer will be notified by email.')) return
-    updateStatus(orderId, 'cancelled')
-  }
-
-  const totalRevenue = orders
-    .filter((o) => o.status === 'paid' || o.status === 'delivered')
-    .reduce((sum, o) => sum + o.total, 0)
-
-  const unseenCount = orders.filter((o) => !o.seen).length
-  const visibleOrders = showUnseenOnly ? orders.filter((o) => !o.seen) : orders
-
+  const { data: d, loading, error } = useLoad('/api/admin/dashboard')
   return (
-    <div className="max-w-6xl mx-auto px-6 py-16">
-      <div className="flex items-center justify-between mb-10 flex-wrap gap-4">
-        <h1 className="font-display text-4xl text-ink tracking-wide">ORDERS</h1>
-        <div className="flex items-center gap-4">
-          <Link
-            to="/admin/products"
-            className="text-sm text-muted hover:text-cyan border border-border rounded px-4 py-2"
-          >
-            Manage Products
-          </Link>
-          <button
-            onClick={fetchOrders}
-            className="text-sm text-muted hover:text-cyan border border-border rounded px-4 py-2"
-          >
-            Refresh
-          </button>
-          <button
-            onClick={logout}
-            className="text-sm text-muted hover:text-red-400 border border-border rounded px-4 py-2"
-          >
-            Log Out
-          </button>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
-        <div className="border border-border rounded-lg p-5 bg-surface">
-          <div className="text-muted text-xs mb-1">Total Orders</div>
-          <div className="font-mono-price text-2xl text-ink">{orders.length}</div>
-        </div>
-        <div className="border border-border rounded-lg p-5 bg-surface">
-          <div className="text-muted text-xs mb-1">Paid Orders</div>
-          <div className="font-mono-price text-2xl text-cyan">
-            {orders.filter((o) => o.status === 'paid' || o.status === 'delivered').length}
-          </div>
-        </div>
-        <div className="border border-border rounded-lg p-5 bg-surface">
-          <div className="text-muted text-xs mb-1">Revenue (paid)</div>
-          <div className="font-mono-price text-2xl text-ink">{formatNaira(totalRevenue)}</div>
-        </div>
-        <button
-          onClick={() => setShowUnseenOnly((v) => !v)}
-          className={`border rounded-lg p-5 text-left transition-colors ${
-            showUnseenOnly ? 'border-cyan bg-cyan/10' : 'border-border bg-surface hover:border-cyan'
-          }`}
-        >
-          <div className="text-muted text-xs mb-1">Unseen Orders</div>
-          <div className="font-mono-price text-2xl text-amber-400">{unseenCount}</div>
-        </button>
-      </div>
-
-      {loading ? (
-        <p className="text-muted">Loading orders…</p>
-      ) : visibleOrders.length === 0 ? (
-        <p className="text-muted">{showUnseenOnly ? 'No unseen orders.' : 'No orders yet.'}</p>
-      ) : (
-        <div className="space-y-3">
-          {visibleOrders.map((order) => (
-            <div
-              key={order.id}
-              className={`border rounded-lg p-5 bg-surface ${!order.seen ? 'border-amber-400/50' : 'border-border'}`}
-            >
-              <div className="flex flex-wrap items-start justify-between gap-4 mb-3">
-                <div>
-                  <div className="flex items-center gap-2">
-                    {!order.seen && (
-                      <span className="text-[10px] bg-amber-400 text-base font-bold px-1.5 py-0.5 rounded">NEW</span>
-                    )}
-                    <div className="text-ink font-medium">{order.customer.name}</div>
-                  </div>
-                  <div className="text-muted text-xs">{order.customer.email} · {order.customer.phone}</div>
-                  <div className="text-muted text-xs mt-1">
-                    {order.customer.address}, {order.customer.city}, {order.customer.state}
-                  </div>
-                  {order.totalWeight > 0 && (
-                    <div className="text-muted text-xs mt-1">
-                      Package weight: <span className="text-ink">{order.totalWeight.toFixed(1)}kg</span>
-                    </div>
-                  )}
-                </div>
-                <div className="text-right">
-                  <span
-                    className={`text-xs border rounded-full px-3 py-1 uppercase tracking-wide ${
-                      statusColor[order.status] || statusColor.pending
-                    }`}
-                  >
-                    {statusLabel[order.status] || order.status}
-                  </span>
-                  <div className="text-muted text-[11px] mt-1">
-                    {order.paymentMethod === 'pay-on-delivery' ? 'Pays on delivery' : 'Paid via Paystack'}
-                  </div>
-                  <div className="font-mono-price text-cyan mt-2">{formatNaira(order.total)}</div>
-                </div>
-              </div>
-
-              <div className="border-t border-border pt-3 space-y-1">
-                {order.items.map((item, i) => (
-                  <div key={i} className="flex justify-between text-sm text-muted">
-                    <span>{item.name} × {item.qty}</span>
-                    <span className="font-mono-price">{formatNaira(item.price * item.qty)}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="flex items-center justify-between flex-wrap gap-3 mt-4 pt-4 border-t border-border">
-                <div className="text-xs text-muted">
-                  {new Date(order.createdAt).toLocaleString('en-NG')} · Order #{order.id}
-                </div>
-
-                {!['delivered', 'cancelled'].includes(order.status) && (
-                  <div className="flex flex-wrap gap-2">
-                    {order.status === 'pay-on-delivery' && (
-                      <button
-                        onClick={() => updateStatus(order.id, 'paid')}
-                        className="text-xs border border-cyan/40 text-cyan rounded px-3 py-1.5 hover:bg-cyan/10"
-                      >
-                        Mark as Paid
-                      </button>
-                    )}
-                    {['paid', 'pay-on-delivery'].includes(order.status) && (
-                      <button
-                        onClick={() => updateStatus(order.id, 'shipped')}
-                        className="text-xs border border-violet-400/40 text-violet-400 rounded px-3 py-1.5 hover:bg-violet-400/10"
-                      >
-                        Mark as Shipped
-                      </button>
-                    )}
-                    {order.status === 'shipped' && (
-                      <button
-                        onClick={() => updateStatus(order.id, 'delivered')}
-                        className="text-xs border border-green-400/40 text-green-400 rounded px-3 py-1.5 hover:bg-green-400/10"
-                      >
-                        Mark as Delivered
-                      </button>
-                    )}
-                    <button
-                      onClick={() => cancelOrder(order.id)}
-                      className="text-xs border border-red-400/40 text-red-400 rounded px-3 py-1.5 hover:bg-red-400/10"
-                    >
-                      Cancel Order
-                    </button>
-                  </div>
-                )}
-
-                <button
-                  onClick={() => toggleSeen(order.id, !order.seen)}
-                  className="text-xs text-muted hover:text-ink border border-border rounded px-3 py-1.5"
-                >
-                  {order.seen ? 'Mark as Unseen' : 'Mark as Seen'}
-                </button>
-              </div>
+    <>
+      <PageHeader title="DASHBOARD" sub="How your store is doing right now" />
+      <Loading loading={loading} error={error}>
+        {d && (
+          <div className="space-y-6">
+            <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
+              <Stat label="Sales today" value={naira(d.sales.today)} />
+              <Stat label="Sales this week" value={naira(d.sales.week)} sub="last 7 days" />
+              <Stat label="Sales this month" value={naira(d.sales.month)} sub="month to date" />
+              <Stat label="Total orders" value={d.totalOrders} sub={`${d.pendingOrders} need attention`} />
+              <Stat label="Total customers" value={d.totalCustomers} />
             </div>
-          ))}
-        </div>
-      )}
-    </div>
+
+            <div className="grid lg:grid-cols-3 gap-6">
+              <Card className="lg:col-span-2">
+                <h2 className="font-display text-lg text-ink mb-3">SALES · LAST 14 DAYS</h2>
+                <SalesChart data={d.chart} />
+              </Card>
+              <Card>
+                <div className="flex items-center justify-between mb-3">
+                  <h2 className="font-display text-lg text-ink">LOW STOCK</h2><Badge tone={d.lowStock.length ? 'amber' : 'green'}>{d.lowStock.length ? `${d.lowStock.length} items` : 'all good'}</Badge>
+                </div>
+                {d.lowStock.length === 0 ? <p className="text-muted text-sm">Nothing is running low (alert at {d.lowStockThreshold} or fewer).</p> : (
+                  <ul className="space-y-2 max-h-64 overflow-y-auto">
+                    {d.lowStock.slice(0, 8).map((p) => (
+                      <li key={p.id} className="flex justify-between gap-3 text-sm"><span className="text-ink truncate">{p.name}</span><span className={p.stock === 0 ? 'text-red-400' : 'text-amber-400'}>{p.stock === 0 ? 'Out' : `${p.stock} left`}</span></li>
+                    ))}
+                  </ul>
+                )}
+                <Link to="/admin/inventory" className="text-cyan text-sm hover:underline block mt-3">Manage inventory →</Link>
+              </Card>
+            </div>
+
+            {d.openReturns > 0 && <Card className="border-amber-400/40 flex items-center justify-between gap-3"><span className="text-amber-400 text-sm">{d.openReturns} return request(s) waiting for review</span><Link to="/admin/orders?filter=returns"><Btn variant="soft">Review</Btn></Link></Card>}
+
+            <Card>
+              <div className="flex items-center justify-between mb-3"><h2 className="font-display text-lg text-ink">RECENT ORDERS</h2><Link to="/admin/orders" className="text-cyan text-sm hover:underline">All orders →</Link></div>
+              {d.recentOrders.length === 0 ? <Empty>No orders yet.</Empty> : (
+                <div className="overflow-x-auto"><table className="w-full text-sm min-w-[560px]">
+                  <thead className="text-muted text-xs text-left"><tr><th className="py-2">Order</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th></tr></thead>
+                  <tbody>{d.recentOrders.map((o) => (
+                    <tr key={o.id} className="border-t border-border">
+                      <td className="py-2.5"><Link to={`/admin/orders?open=${o.id}`} className="font-mono-price text-cyan hover:underline">#{o.id}</Link></td>
+                      <td className="text-ink">{o.customer?.name}</td>
+                      <td className="text-muted">{new Date(o.createdAt).toLocaleDateString('en-NG', { day: 'numeric', month: 'short' })}</td>
+                      <td className="font-mono-price text-ink">{naira(o.total)}</td>
+                      <td><Badge tone={statusTone(o.status)}>{stageLabel(o)}</Badge></td>
+                    </tr>))}</tbody>
+                </table></div>
+              )}
+            </Card>
+          </div>
+        )}
+      </Loading>
+    </>
   )
 }

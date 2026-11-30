@@ -29,6 +29,7 @@ export default function ProductPage() {
   const [activeImage, setActiveImage] = useState(0)
 
   const [reviews, setReviews] = useState([])
+  const [moderated, setModerated] = useState(false)
   const [rating, setRating] = useState(null)
   const [related, setRelated] = useState([])
 
@@ -66,7 +67,8 @@ export default function ProductPage() {
     if (reviewForm.rating === 0) return
     setReviewStatus('sending')
     try {
-      await submitReview(id, reviewForm)
+      const saved = await submitReview(id, reviewForm)
+      setModerated(Boolean(saved?.moderated))
       const data = await fetchReviews(id)
       setReviews(data.reviews)
       setRating(data.rating)
@@ -154,6 +156,12 @@ export default function ProductPage() {
                   <img src={img} alt={`${product.name} ${i + 1}`} className="w-full h-full object-cover" />
                 </button>
               ))}
+            </div>
+          )}
+          {product.video && (
+            <div className="mt-5">
+              <div className="text-sm text-muted mb-2">Product video</div>
+              <video src={product.video} controls playsInline preload="metadata" className="w-full rounded-lg border border-border bg-black aspect-video" />
             </div>
           )}
         </div>
@@ -308,7 +316,7 @@ export default function ProductPage() {
           >
             {reviewStatus === 'sending' ? 'Submitting…' : 'Submit Review'}
           </button>
-          {reviewStatus === 'sent' && <p className="text-cyan text-sm">Thanks for your review!</p>}
+          {reviewStatus === 'sent' && <p className="text-cyan text-sm">{moderated ? 'Thanks! Your review will appear once our team approves it.' : 'Thanks for your review!'}</p>}
         </form>
 
         {reviews.length === 0 ? (
@@ -322,6 +330,7 @@ export default function ProductPage() {
                   <StarRating value={r.rating} size={14} />
                 </div>
                 {r.comment && <p className="text-muted text-sm">{r.comment}</p>}
+                {r.reply && <p className="text-sm mt-2 pl-3 border-l-2 border-cyan text-ink"><span className="text-cyan text-xs font-mono-price block">REPLY FROM BUXTECH</span>{r.reply}</p>}
               </div>
             ))}
           </div>

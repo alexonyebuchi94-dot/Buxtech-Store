@@ -14,9 +14,9 @@ export default function StoreHome() {
   const { recent, wishlist } = useStore()
   const [qv, setQv] = useState(null)
 
-  const newest = useMemo(() => [...products].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0, 8), [])
+  const newest = useMemo(() => [...products].sort((a, b) => (b.flags?.isNew ? 1 : 0) - (a.flags?.isNew ? 1 : 0) || new Date(b.createdAt) - new Date(a.createdAt)).slice(0, 8), [])
   const newIds = new Set(newest.map((p) => p.id))
-  const recommended = useMemo(() => [...products].filter((p) => !newIds.has(p.id)).sort((a, b) => b.rating * 10 + b.popularity / 10 - (a.rating * 10 + a.popularity / 10)).slice(0, 4), []) // eslint-disable-line react-hooks/exhaustive-deps
+  const recommended = useMemo(() => [...products].filter((p) => !newIds.has(p.id)).sort((a, b) => (b.flags?.bestSeller ? 50 : 0) + b.rating * 10 + b.popularity / 10 - ((a.flags?.bestSeller ? 50 : 0) + a.rating * 10 + a.popularity / 10)).slice(0, 4), []) // eslint-disable-line react-hooks/exhaustive-deps
   const recentItems = recent.map((id) => products.find((p) => p.id === id)).filter(Boolean).slice(0, 4)
   const alsoLike = useMemo(() => {
     const seedIds = [...recent, ...wishlist]
