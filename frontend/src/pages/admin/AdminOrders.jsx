@@ -40,7 +40,7 @@ function OrderModal({ order, onClose, onChange }) {
           <div className="border-t border-border pt-3 space-y-1 text-muted">
             <div className="flex justify-between"><span>Subtotal</span><span>{naira(order.subtotal)}</span></div>
             {order.discount > 0 && <div className="flex justify-between"><span>Discount {order.promoCode && `(${order.promoCode})`}</span><span>−{naira(order.discount)}</span></div>}
-            <div className="flex justify-between"><span>VAT</span><span>{naira(order.vat)}</span></div>
+            {order.vat > 0 && <div className="flex justify-between"><span>VAT</span><span>{naira(order.vat)}</span></div>}
             <div className="flex justify-between"><span>Delivery</span><span>{naira(order.deliveryFee)}</span></div>
             <div className="flex justify-between text-ink font-medium text-base pt-1"><span>Total</span><span className="font-mono-price text-cyan">{naira(order.total)}</span></div>
             <div className="text-xs pt-1">Payment: {order.paymentMethod === 'paystack' ? `Paystack${order.paymentChannel ? ` (${order.paymentChannel})` : ''}` : 'Pay on delivery'}{order.shippingPayment === 'on-delivery' && order.shippingDue ? ` · ${naira(order.shippingDue)} delivery fee to collect on delivery` : ''}</div>
