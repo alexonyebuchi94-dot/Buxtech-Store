@@ -22,8 +22,8 @@ export default function Cart() {
     )
   }
 
-  const total = subtotal - discount + (delivery ?? 0)
   const delivery = shipState ? getDeliveryFee(shipState, totalWeight, subtotal, freeShip) : null
+  const total = subtotal - discount + (delivery ?? 0)
   const toFree = Math.max(0, freeShippingOver() - subtotal)
 
   async function submitPromo(e) {
