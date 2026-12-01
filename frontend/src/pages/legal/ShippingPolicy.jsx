@@ -17,7 +17,7 @@ export default function ShippingPolicy() {
         <h2 className="font-display text-xl text-ink pt-2">Tracking</h2>
         <p>Every order has an Order ID. Track it any time on the <Link to="/orders" className="text-cyan hover:underline">Orders page</Link> — no login required. You also receive email and SMS updates.</p>
         <h2 className="font-display text-xl text-ink pt-2">Receiving your order</h2>
-        <p>Please inspect your package at delivery. If it is damaged, tell the rider and contact us within 48 hours so we can sort it out quickly. For pay-on-delivery orders, have the exact amount ready.</p>
+        <p>Please inspect your package at delivery. If it is damaged, tell the rider and contact us within 48 hours so we can sort it out quickly.</p>
         <h2 className="font-display text-xl text-ink pt-2">Need help?</h2>
         <p>Reach us on the <Link to="/customer-service" className="text-cyan hover:underline">Customer Service page</Link> or WhatsApp 0812 359 0484.</p>
       </div>

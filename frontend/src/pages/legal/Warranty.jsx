@@ -5,7 +5,7 @@ export default function Warranty() {
       <div className="space-y-5 text-muted leading-relaxed">
         <p>Last updated: August 2026</p>
         <p>
-          Electronics and appliances sold on BuxTech are covered against manufacturing
+          Laptops, desktops, gadgets and accessories sold on BuxTech are covered against manufacturing
           defects for a standard warranty period from the date of delivery, unless otherwise
           stated on the individual product page.
         </p>

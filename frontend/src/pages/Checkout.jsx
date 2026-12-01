@@ -27,7 +27,7 @@ export default function Checkout() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [mode, setMode] = useState(user ? 'account' : 'guest') // guest | account
-  const [paymentMethod, setPaymentMethod] = useState(sh.onlineEnabled === false && !DEMO ? 'pay-on-delivery' : 'paystack')
+  const [paymentMethod, setPaymentMethod] = useState('paystack')
   const [channel, setChannel] = useState('card')
   const [shippingMethod, setShippingMethod] = useState('delivery') // delivery | pickup
   const [shipPay, setShipPay] = useState('online') // online | on-delivery
@@ -39,7 +39,7 @@ export default function Checkout() {
   const taxable = subtotal - discount
   const vat = Math.round(taxable * VAT_RATE)
   const deliveryFee = getDeliveryFee(form.state, totalWeight, subtotal, freeShip, pickup)
-  const canPayShipLater = !pickup && deliveryFee > 0 && paymentMethod === 'paystack' && sh.payOnDeliveryEnabled
+  const canPayShipLater = false // all orders and delivery fees are paid online
   const shippingDue = canPayShipLater && shipPay === 'on-delivery' ? deliveryFee : 0
   const maxPointsValue = Math.min(points * NAIRA_PER_POINT, taxable + vat + deliveryFee)
   const pointsUsed = usePoints ? Math.ceil(maxPointsValue / NAIRA_PER_POINT) : 0
@@ -176,14 +176,9 @@ export default function Checkout() {
         {/* Payment */}
         <div>
           <label className="text-sm text-muted block mb-2">How would you like to pay?</label>
-          <div className="grid sm:grid-cols-2 gap-3">
-            {(sh.onlineEnabled !== false || DEMO) && (
-              <button type="button" onClick={() => setPaymentMethod('paystack')} className={choice(paymentMethod === 'paystack')}>
-                <div className="text-ink font-medium text-sm">Pay Now · Paystack</div><div className="text-muted text-xs mt-0.5">Card, bank transfer or USSD</div>
-              </button>
-            )}
-            <button type="button" onClick={() => setPaymentMethod('pay-on-delivery')} className={choice(paymentMethod === 'pay-on-delivery')}>
-              <div className="text-ink font-medium text-sm">Pay on Delivery</div><div className="text-muted text-xs mt-0.5">Pay cash or transfer when it arrives</div>
+          <div className="grid gap-3">
+            <button type="button" onClick={() => setPaymentMethod('paystack')} className={choice(paymentMethod === 'paystack')}>
+              <div className="text-ink font-medium text-sm">Pay Now · Paystack</div><div className="text-muted text-xs mt-0.5">Card, bank transfer or USSD</div>
             </button>
           </div>
           {paymentMethod === 'paystack' && (
