@@ -61,12 +61,12 @@ export function Modal({ title, onClose, children, wide }) {
   }, [])
   return (
     <div className="fixed inset-0 z-[80] bg-black/70 backdrop-blur-sm flex items-start justify-center p-2 sm:p-4 overflow-y-auto overscroll-contain" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className={cx('bg-surface border border-border rounded-xl w-full my-2 sm:my-4 max-h-[calc(100vh-1rem)] max-h-[calc(100dvh-1rem)] flex flex-col', wide ? 'max-w-4xl' : 'max-w-xl')} role="dialog" aria-modal="true" aria-label={title}>
+      <div className={cx('bg-surface border border-border rounded-xl w-full h-[calc(100dvh-1rem)] sm:h-[calc(100dvh-2rem)] max-h-[calc(100vh-1rem)] max-h-[calc(100dvh-1rem)] flex flex-col', wide ? 'max-w-4xl' : 'max-w-xl')} role="dialog" aria-modal="true" aria-label={title}>
         <div className="flex items-center justify-between px-5 py-4 border-b border-border shrink-0 sticky top-0 bg-surface rounded-t-xl">
           <h2 className="font-display text-xl text-ink">{title}</h2>
           <button type="button" onClick={onClose} aria-label="Close" className="text-muted hover:text-cyan text-lg">✕</button>
         </div>
-        <div className="p-5 overflow-y-auto overscroll-contain min-h-0">{children}</div>
+        <div className="p-5 flex-1 min-h-0 overflow-y-auto overscroll-contain">{children}</div>
       </div>
     </div>
   )
