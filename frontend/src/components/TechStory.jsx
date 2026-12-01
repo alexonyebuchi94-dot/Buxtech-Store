@@ -2,7 +2,7 @@
 const blocks = [
   { k: '01', title: 'WHAT IS TECH?', body: 'Technology is knowledge turned into tools. From the first wheel to the laptop on your desk, it is humanity’s habit of solving problems with better ideas — and then making those ideas small, fast and affordable enough for everyone.' },
   { k: '02', title: 'WHY TECH MATTERS', body: 'It saves time, widens opportunity and levels the field. A student with a laptop can learn from anywhere. A small business with a phone and a payment link can sell to the whole country. Access to good tech is access to a bigger future.' },
-  { k: '03', title: 'TECH IN DAILY LIFE', body: 'You wake up to a phone alarm, pay with a tap, work on a laptop, cook with smart appliances, stay in touch over video and unwind with a game. Good tech disappears into your day and quietly makes every part of it easier.' },
+  { k: '03', title: 'TECH IN DAILY LIFE', body: 'You wake up to a phone alarm, pay with a tap, work on a laptop, power your home with smart gadgets, stay in touch over video and unwind with a game. Good tech disappears into your day and quietly makes every part of it easier.' },
 ]
 const quotes = [
   { q: 'Knowledge is power.', a: 'Francis Bacon', s: 'Meditationes Sacrae, 1597' },
