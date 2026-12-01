@@ -26,7 +26,7 @@ router.get('/mine', requireCustomer, async (req, res) => {
 // POST /api/orders — create a pending order before sending the customer to Paystack
 // (or, for pay-on-delivery, an already-confirmed order needing no online payment)
 router.post('/', async (req, res) => {
-  const { customer, items, subtotal, deliveryFee, total, totalWeight, paymentMethod, discount, vat, pointsDiscount, promoCode, paymentChannel, checkoutMode, shippingMethod, shippingPayment, shippingDue, cartSessionId } = req.body
+  const { customer, items, subtotal, deliveryFee, total, totalWeight, paymentMethod, discount, pointsDiscount, promoCode, paymentChannel, checkoutMode, shippingMethod, shippingPayment, shippingDue, cartSessionId } = req.body
 
   if (!customer?.email || !customer?.name || !items?.length) {
     return res.status(400).json({ error: 'Missing required order details' })
@@ -44,7 +44,6 @@ router.post('/', async (req, res) => {
     deliveryFee,
     total,
     discount: discount || 0,
-    vat: vat || 0,
     pointsDiscount: pointsDiscount || 0,
     promoCode: promoCode || null,
     paymentChannel: paymentChannel || null,
