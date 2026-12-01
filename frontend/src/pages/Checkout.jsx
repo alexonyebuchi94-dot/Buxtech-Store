@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useCart } from '../context/CartContext.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
 import { useStore, NAIRA_PER_POINT, POINTS_PER_NAIRA } from '../context/StoreContext.jsx'
-import { API_BASE, DEMO, naira, VAT_RATE } from '../lib/config.js'
+import { API_BASE, DEMO, naira } from '../lib/config.js'
 import { site } from '../lib/site.js'
 import { NIGERIAN_STATES, getDeliveryFee, freeWeightKg, HEAVY_ORDER_KG, deliveryEstimate } from '../lib/shipping.js'
 import { createOrder } from '../lib/orders.js'
@@ -37,14 +37,13 @@ export default function Checkout() {
 
   const pickup = shippingMethod === 'pickup'
   const taxable = subtotal - discount
-  const vat = Math.round(taxable * VAT_RATE)
   const deliveryFee = getDeliveryFee(form.state, totalWeight, subtotal, freeShip, pickup)
   const canPayShipLater = false // all orders and delivery fees are paid online
   const shippingDue = canPayShipLater && shipPay === 'on-delivery' ? deliveryFee : 0
-  const maxPointsValue = Math.min(points * NAIRA_PER_POINT, taxable + vat + deliveryFee)
+  const maxPointsValue = Math.min(points * NAIRA_PER_POINT, taxable + deliveryFee)
   const pointsUsed = usePoints ? Math.ceil(maxPointsValue / NAIRA_PER_POINT) : 0
   const pointsDiscount = usePoints ? maxPointsValue : 0
-  const total = taxable + vat + deliveryFee - pointsDiscount
+  const total = taxable + deliveryFee - pointsDiscount
   const payNow = paymentMethod === 'paystack' ? Math.max(0, total - shippingDue) : total
   const earned = Math.floor(total * POINTS_PER_NAIRA)
 
@@ -59,7 +58,7 @@ export default function Checkout() {
       const order = await createOrder({
         customer,
         items: items.map((i) => ({ id: i.id, name: i.name, price: i.price, qty: i.qty })),
-        subtotal, discount, promoCode: promo?.code || null, vat, deliveryFee, pointsDiscount, total, totalWeight, paymentMethod,
+        subtotal, discount, promoCode: promo?.code || null, deliveryFee, pointsDiscount, total, totalWeight, paymentMethod,
         paymentChannel: paymentMethod === 'paystack' ? channel : null,
         checkoutMode: mode, shippingMethod, shippingPayment: pickup ? 'none' : shippingDue ? 'on-delivery' : 'online', shippingDue,
         cartSessionId: sessionId(),
@@ -236,7 +235,6 @@ export default function Checkout() {
         <div className="border-t border-border pt-4 space-y-2 text-sm">
           <div className="flex justify-between text-muted"><span>Subtotal</span><span className="font-mono-price text-ink">{naira(subtotal)}</span></div>
           {discount > 0 && <div className="flex justify-between text-cyan"><span>Discount ({promo.code})</span><span className="font-mono-price">−{naira(discount)}</span></div>}
-          <div className="flex justify-between text-muted"><span>VAT (7.5%)</span><span className="font-mono-price text-ink">{naira(vat)}</span></div>
           <div className="flex justify-between text-muted"><span>{pickup ? 'Store pickup' : `Delivery fee ${totalWeight > 0 ? `(${totalWeight.toFixed(1)}kg)` : ''}`}</span><span className="font-mono-price text-ink">{pickup || (form.state && deliveryFee === 0) ? 'FREE' : form.state ? naira(deliveryFee) : '—'}</span></div>
           {pointsDiscount > 0 && <div className="flex justify-between text-cyan"><span>Loyalty points</span><span className="font-mono-price">−{naira(pointsDiscount)}</span></div>}
           <div className="flex justify-between text-ink font-medium pt-2 border-t border-border"><span>Total</span><span className="font-mono-price text-cyan">{naira(total)}</span></div>
