@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useCart } from '../context/CartContext.jsx'
-import { naira, VAT_RATE } from '../lib/config.js'
+import { naira } from '../lib/config.js'
 import { NIGERIAN_STATES, getDeliveryFee, deliveryEstimate, freeShippingOver, HEAVY_ORDER_KG } from '../lib/shipping.js'
 import SEO from '../components/SEO.jsx'
 
@@ -22,10 +22,8 @@ export default function Cart() {
     )
   }
 
-  const taxable = subtotal - discount
-  const vat = Math.round(taxable * VAT_RATE)
+  const total = subtotal - discount + (delivery ?? 0)
   const delivery = shipState ? getDeliveryFee(shipState, totalWeight, subtotal, freeShip) : null
-  const total = taxable + vat + (delivery ?? 0)
   const toFree = Math.max(0, freeShippingOver() - subtotal)
 
   async function submitPromo(e) {
@@ -92,7 +90,6 @@ export default function Cart() {
           <div className="border-t border-border pt-4 space-y-2 text-sm">
             <div className="flex justify-between text-muted"><span>Subtotal</span><span className="font-mono-price text-ink">{naira(subtotal)}</span></div>
             {discount > 0 && <div className="flex justify-between text-cyan"><span>Discount ({promo.code})</span><span className="font-mono-price">−{naira(discount)}</span></div>}
-            <div className="flex justify-between text-muted"><span>VAT (7.5%)</span><span className="font-mono-price text-ink">{naira(vat)}</span></div>
             <div className="flex justify-between text-muted"><span>Delivery</span><span className="font-mono-price text-ink">{delivery == null ? 'Select state' : delivery === 0 ? 'FREE' : naira(delivery)}</span></div>
             <div className="flex justify-between text-ink font-medium pt-2 border-t border-border text-base"><span>{delivery == null ? 'Total (excl. delivery)' : 'Total'}</span><span className="font-mono-price text-cyan">{naira(total)}</span></div>
           </div>
