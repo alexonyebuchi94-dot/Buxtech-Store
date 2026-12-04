@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import SEO from '../components/SEO.jsx'
+import SEO from '../components/SEO.jsx'\nimport { site } from '../lib/site.js'
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'
 
@@ -31,8 +31,8 @@ export default function Contact() {
   return (
     <div className="max-w-2xl mx-auto px-6 py-20">
       <SEO
-        title="Contact Us — BuxTech"
-        description="Get in touch with BuxTech for order questions, product help, or delivery support."
+        title="Contact Us — Rekdot"
+        description="Get in touch with Rekdot for order questions, product help, or delivery support."
         path="/contact"
       />
       <h1 className="font-display text-5xl text-ink mb-8 tracking-wide">CONTACT US</h1>
@@ -42,11 +42,11 @@ export default function Contact() {
 
       <div className="grid sm:grid-cols-2 gap-4 mb-10">
         <a
-          href="mailto:buxtech27@gmail.com"
+          href={`mailto:${site.store.email}`}
           className="border border-border rounded-lg p-4 hover:border-cyan transition-colors"
         >
           <div className="text-muted text-xs mb-1">Email</div>
-          <div className="text-ink font-mono-price text-sm">buxtech27@gmail.com</div>
+          <div className="text-ink font-mono-price text-sm">{site.store.email}</div>
         </a>
         <a
           href="tel:+2348123590484"

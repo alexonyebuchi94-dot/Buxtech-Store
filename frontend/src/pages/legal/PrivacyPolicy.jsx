@@ -5,7 +5,7 @@ export default function PrivacyPolicy() {
       <div className="space-y-5 text-muted leading-relaxed">
         <p>Last updated: August 2026</p>
         <p>
-          BuxTech collects the information you provide when placing an order — your name,
+          Rekdot collects the information you provide when placing an order — your name,
           email, phone number, and delivery address — solely to process and deliver your
           order, and to contact you about it if needed.
         </p>
@@ -15,13 +15,13 @@ export default function PrivacyPolicy() {
           partners needed to get your order to you.
         </p>
         <p>
-          Payment details are handled directly by Paystack and are never stored on BuxTech's
+          Payment details are handled directly by Paystack and are never stored on Rekdot's
           servers.
         </p>
         <p>
           If you have questions about how your information is used, contact us at{' '}
-          <a href="mailto:buxtech27@gmail.com" className="text-cyan hover:underline">
-            buxtech27@gmail.com
+          <a href="mailto:support@rekdot.com.ng" className="text-cyan hover:underline">
+            support@rekdot.com.ng
           </a>.
         </p>
       </div>

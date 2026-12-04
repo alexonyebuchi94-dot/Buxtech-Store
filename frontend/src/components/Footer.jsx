@@ -19,7 +19,7 @@ export default function Footer() {
         <div className="col-span-2 lg:col-span-2">
           <div className="flex items-center gap-2 font-display text-2xl text-ink tracking-wider mb-3">
             <Logo size={28} />
-            BUX<span className="text-cyan">TECH</span>
+            Rek<span className="text-cyan">dot</span>
           </div>
           <p className="text-muted text-sm leading-relaxed mb-3 max-w-sm">{site.content.footer}</p>
           <div className="text-muted text-xs space-y-1 mb-4">

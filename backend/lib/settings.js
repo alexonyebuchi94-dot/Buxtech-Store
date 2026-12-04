@@ -6,7 +6,7 @@ const settingsCol = collection('settings')
 // changes visibly until an admin edits something.
 export const DEFAULTS = {
   store: {
-    name: 'BuxTech', logo: '', email: 'buxtech27@gmail.com', phone: '+2348123590484',
+    name: 'Rekdot', logo: '', email: 'support@rekdot.com.ng', phone: '+2348123590484',
     whatsapp: '2348123590484', address: 'Lagos, Nigeria',
     instagram: 'https://www.instagram.com/', facebook: 'https://www.facebook.com/', x: 'https://x.com/', tiktok: 'https://www.tiktok.com/',
   },
@@ -49,6 +49,8 @@ export async function getSettings() {
   if (cache) return cache
   const saved = await settingsCol.get('main')
   cache = merge(DEFAULTS, saved?.data || {})
+  // Enforce the confirmed Rekdot support address over legacy saved settings.
+  cache.store.email = 'support@rekdot.com.ng'
   return cache
 }
 export async function saveSettings(patch) {

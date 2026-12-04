@@ -1,6 +1,6 @@
-BuxTech Store
+Rekdot Store
 
-BuxTech is a Lagos online store for 100% brand-new tech: laptops, desktops, laptop and desktop accessories and parts, tech gadgets and gaming gadgets. Sealed products, fixed prices, 1-year warranty and fast Lagos delivery. Built for the Nigerian market.
+Rekdot is a Lagos online store for 100% brand-new tech: laptops, desktops, laptop and desktop accessories and parts, tech gadgets and gaming gadgets. Sealed products, fixed prices, 1-year warranty and fast Lagos delivery. Built for the Nigerian market.
 
 Stack
 Frontend: React + Vite + Tailwind (/frontend), hosted on Vercel

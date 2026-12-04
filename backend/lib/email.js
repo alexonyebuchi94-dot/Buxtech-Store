@@ -5,7 +5,7 @@ import { Resend } from 'resend'
 // keeps working without this being configured yet.
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null
-const FROM_EMAIL = process.env.EMAIL_FROM || 'BuxTech <onboarding@resend.dev>'
+const FROM_EMAIL = process.env.EMAIL_FROM || 'Rekdot <onboarding@resend.dev>'
 
 function formatNaira(amount) {
   return `₦${Number(amount).toLocaleString('en-NG')}`
@@ -29,7 +29,7 @@ export async function sendOrderConfirmationEmail(order) {
 
   const html = `
     <div style="font-family:sans-serif;max-width:480px;margin:0 auto;">
-      <h2 style="color:#0A0E14;">Order Confirmed — BuxTech</h2>
+      <h2 style="color:#0A0E14;">Order Confirmed — Rekdot</h2>
       <p>Hi ${order.customer.name},</p>
       <p>Thanks for your order! We've received your payment and we're getting it ready.</p>
       <p style="color:#666;font-size:14px;">Order #${order.id}</p>
@@ -41,14 +41,15 @@ export async function sendOrderConfirmationEmail(order) {
         </tr>
       </table>
       <p><strong>Delivering to:</strong><br/>${order.customer.address}, ${order.customer.city}, ${order.customer.state}</p>
-      <p style="color:#666;font-size:14px;">Questions? Reply to this email or reach us at buxtech27@gmail.com / 0812 359 0484.</p>
-      <p style="color:#999;font-size:12px;margin-top:24px;">— BuxTech</p>
+      <p style="color:#666;font-size:14px;">Questions? Reply to this email or reach us at support@rekdot.com.ng / 0812 359 0484.</p>
+      <p style="color:#999;font-size:12px;margin-top:24px;">— Rekdot</p>
     </div>
   `
 
   try {
     await resend.emails.send({
       from: FROM_EMAIL,
+      replyTo: 'support@rekdot.com.ng',
       to: order.customer.email,
       subject: `Order Confirmed — #${order.id}`,
       html,
@@ -87,18 +88,19 @@ export async function sendOrderStatusEmail(order, status) {
 
   const html = `
     <div style="font-family:sans-serif;max-width:480px;margin:0 auto;">
-      <h2 style="color:#0A0E14;">${subject} — BuxTech</h2>
+      <h2 style="color:#0A0E14;">${subject} — Rekdot</h2>
       <p>Hi ${order.customer.name},</p>
       <p>${message}</p>
       <p style="color:#666;font-size:14px;">Order #${order.id}</p>
-      <p style="color:#666;font-size:14px;">Questions? Reply to this email or reach us at buxtech27@gmail.com / 0812 359 0484.</p>
-      <p style="color:#999;font-size:12px;margin-top:24px;">— BuxTech</p>
+      <p style="color:#666;font-size:14px;">Questions? Reply to this email or reach us at support@rekdot.com.ng / 0812 359 0484.</p>
+      <p style="color:#999;font-size:12px;margin-top:24px;">— Rekdot</p>
     </div>
   `
 
   try {
     await resend.emails.send({
       from: FROM_EMAIL,
+      replyTo: 'support@rekdot.com.ng',
       to: order.customer.email,
       subject: `${subject} — #${order.id}`,
       html,
