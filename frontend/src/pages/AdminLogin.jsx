@@ -29,7 +29,7 @@ export default function AdminLogin() {
       <div className="w-full max-w-sm">
         <div className="flex flex-col items-center mb-8">
           <Logo size={44} />
-          <h1 className="font-display text-3xl text-ink mt-4 tracking-wide">BUX<span className="text-cyan">TECH</span> ADMIN</h1>
+          <h1 className="font-display text-3xl text-ink mt-4 tracking-wide">Rek<span className="text-cyan">dot</span> ADMIN</h1>
           <p className="text-muted text-sm mt-1">Sign in to manage your store</p>
         </div>
         <form onSubmit={handleSubmit} className="space-y-4 bg-surface border border-border rounded-xl p-6">
