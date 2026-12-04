@@ -86,7 +86,10 @@ router.post('/google', async (req, res) => {
       audience: process.env.GOOGLE_CLIENT_ID,
     })
     const payload = ticket.getPayload()
-    const { sub: googleId, email, name } = payload
+    const { sub: googleId, email, name, email_verified: emailVerified } = payload
+    if (!googleId || !email || !emailVerified) {
+      return res.status(401).json({ error: 'Google account email could not be verified' })
+    }
 
     let user = await findUserByGoogleId(googleId)
     if (!user) {
@@ -97,6 +100,7 @@ router.post('/google', async (req, res) => {
       }
     }
 
+    if (await isBlocked(user.email)) return res.status(403).json({ error: 'This account has been blocked. Please contact customer service.' })
     const token = signToken(user)
     res.json({ token, user: toPublicUser(user) })
   } catch (err) {
