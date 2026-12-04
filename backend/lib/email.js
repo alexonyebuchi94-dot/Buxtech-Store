@@ -49,6 +49,7 @@ export async function sendOrderConfirmationEmail(order) {
   try {
     await resend.emails.send({
       from: FROM_EMAIL,
+      replyTo: 'support@rekdot.com.ng',
       to: order.customer.email,
       subject: `Order Confirmed — #${order.id}`,
       html,
