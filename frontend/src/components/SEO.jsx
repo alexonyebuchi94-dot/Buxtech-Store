@@ -1,8 +1,8 @@
 import { Helmet } from 'react-helmet-async'
 
-const SITE_NAME = 'BuxTech'
-const SITE_URL = 'https://buxtech-store.vercel.app'
-const DEFAULT_IMAGE = `${SITE_URL}/favicon.svg`
+const SITE_NAME = 'Rekdot'
+const SITE_URL = 'https://rekdot.com.ng'
+const DEFAULT_IMAGE = `${SITE_URL}/favicon.png`
 
 export default function SEO({
   title,
@@ -13,7 +13,7 @@ export default function SEO({
   noindex = false,
   jsonLd = null,
 }) {
-  const fullTitle = title || `${SITE_NAME} — Power Your World`
+  const fullTitle = title || `${SITE_NAME} | Laptops, Desktops & Tech Gadgets in Nigeria`
   const canonical = `${SITE_URL}${path}`
 
   return (

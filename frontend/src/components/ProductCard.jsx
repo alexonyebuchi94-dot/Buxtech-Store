@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { useRef } from 'react'
 import { useCart } from '../context/CartContext.jsx'
 import { useStore } from '../context/StoreContext.jsx'
 import { naira } from '../lib/config.js'
@@ -9,31 +8,15 @@ import StarRating from './StarRating.jsx'
 export default function ProductCard({ product, onQuickView }) {
   const { addToCart } = useCart()
   const { wishlist, toggleWishlist, compare, toggleCompare, notify } = useStore()
-  const cardRef = useRef(null)
   const wished = wishlist.includes(product.id)
   const comparing = compare.includes(product.id)
   const out = product.stock <= 0
   const off = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0
 
-  function handleMouseMove(e) {
-    const card = cardRef.current
-    if (!card || window.matchMedia('(hover: none)').matches) return
-    const rect = card.getBoundingClientRect()
-    const x = e.clientX - rect.left
-    const y = e.clientY - rect.top
-    const rotateX = ((y - rect.height / 2) / rect.height) * -8
-    const rotateY = ((x - rect.width / 2) / rect.width) * 8
-    card.style.transform = `perspective(600px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`
-  }
-  function handleMouseLeave() {
-    const card = cardRef.current
-    if (card) card.style.transform = 'perspective(600px) rotateX(0) rotateY(0) translateY(0)'
-  }
-
-  const chip = 'w-8 h-8 rounded-full bg-base/80 backdrop-blur border border-border flex items-center justify-center transition-colors'
+  const chip = 'w-8 h-8 rounded bg-base border border-border flex items-center justify-center transition-colors'
 
   return (
-    <div ref={cardRef} onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave} className="glow-card tilt-card flex flex-col">
+    <div className="glow-card flex flex-col">
       <div className="relative">
         <Link to={`/product/${product.id}`} className="block">
           <div className="aspect-square overflow-hidden bg-base">
@@ -42,7 +25,7 @@ export default function ProductCard({ product, onQuickView }) {
         </Link>
         <div className="absolute top-2 left-2 flex flex-col gap-1 items-start">
           {off > 0 && <span className="bg-cyan text-base text-[10px] font-bold px-2 py-0.5 rounded">-{off}%</span>}
-          {product.flags?.flashSale && <span className="bg-amber-400 text-[#0A0E14] text-[10px] font-bold px-2 py-0.5 rounded">⚡ FLASH SALE</span>}
+          {product.flags?.flashSale && <span className="bg-amber-400 text-[#060A14] text-[10px] font-bold px-2 py-0.5 rounded">⚡ FLASH SALE</span>}
           {product.flags?.isNew && <span className="bg-violet text-white text-[10px] font-bold px-2 py-0.5 rounded">NEW</span>}
           {product.flags?.bestSeller && <span className="bg-ink text-base text-[10px] font-bold px-2 py-0.5 rounded">BEST SELLER</span>}
           {out && <span className="bg-red-500/90 text-white text-[10px] font-bold px-2 py-0.5 rounded">OUT OF STOCK</span>}
@@ -62,9 +45,9 @@ export default function ProductCard({ product, onQuickView }) {
         </div>
       </div>
       <div className="p-3 sm:p-4 flex flex-col gap-1.5 flex-1">
-        <div className="text-[11px] text-muted font-mono-price uppercase tracking-wider">{product.brand}</div>
+        <div className="text-xs text-muted">{product.brand}</div>
         <Link to={`/product/${product.id}`}>
-          <h3 className="text-ink font-medium leading-snug hover:text-cyan transition-colors text-sm sm:text-base line-clamp-2">{product.name}</h3>
+          <h3 className="text-ink font-medium leading-snug hover:text-cyan transition-colors text-sm sm:text-[1rem] line-clamp-2">{product.name}</h3>
         </Link>
         {product.rating != null && (
           <div className="flex items-center gap-1.5">
@@ -73,7 +56,7 @@ export default function ProductCard({ product, onQuickView }) {
           </div>
         )}
         <div className="mt-auto flex items-baseline gap-2 flex-wrap">
-          <span className="font-mono-price text-cyan text-base sm:text-lg">{naira(product.price)}</span>
+          <span className="font-mono-price text-cyan text-[1rem] sm:text-lg">{naira(product.price)}</span>
           {product.oldPrice && <span className="font-mono-price text-muted text-xs line-through">{naira(product.oldPrice)}</span>}
         </div>
         <button

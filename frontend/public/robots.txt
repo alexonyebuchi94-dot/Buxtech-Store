@@ -4,4 +4,4 @@ Disallow: /admin
 Disallow: /admin/dashboard
 Disallow: /admin/products
 
-Sitemap: https://buxtech-store.vercel.app/sitemap.xml
+Sitemap: https://rekdot.com.ng/sitemap.xml

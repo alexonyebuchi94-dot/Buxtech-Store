@@ -30,18 +30,18 @@ export default function Navbar() {
   const linkClass = ({ isActive }) =>
     `text-sm tracking-wide whitespace-nowrap transition-colors hover:text-cyan ${isActive ? 'text-cyan' : 'text-muted'}`
   const mobileLinkClass = ({ isActive }) =>
-    `block py-3 text-base tracking-wide border-b border-border transition-colors ${isActive ? 'text-cyan' : 'text-muted'}`
+    `block py-3 text-[1rem] tracking-wide border-b border-border transition-colors ${isActive ? 'text-cyan' : 'text-muted'}`
   const iconBtn = 'relative flex items-center justify-center w-9 h-9 border border-border rounded text-ink hover:border-cyan hover:text-cyan transition-colors'
   const badge = 'absolute -top-2 -right-2 bg-cyan text-base text-[10px] font-bold rounded-full h-5 min-w-5 px-1 flex items-center justify-center'
 
   function closeMenus() { setMenuOpen(false); setMobileSearchOpen(false); setCatOpen(false) }
 
   return (
-    <header className="sticky top-0 z-50 bg-base/90 backdrop-blur border-b border-border">
+    <header className="dark-scope sticky top-0 z-50 bg-base border-b border-border">
       <nav className="max-w-[90rem] mx-auto flex items-center justify-between px-4 sm:px-6 py-3 gap-3">
-        <Link to="/" className="flex items-center gap-2 font-display text-xl sm:text-2xl text-ink tracking-wider whitespace-nowrap" onClick={closeMenus}>
-          <Logo size={28} />
-          BUX<span className="text-cyan">TECH</span>
+        <Link to="/" className="flex items-center gap-2.5 whitespace-nowrap" onClick={closeMenus} aria-label="Rekdot home">
+          <Logo size={34} />
+          <span className="font-display italic text-xl sm:text-2xl text-ink leading-none">Rek<span className="text-cyan">dot</span></span>
         </Link>
 
         {/* Desktop nav links */}
@@ -92,7 +92,7 @@ export default function Navbar() {
 
           <InstallAppButton className="hidden 2xl:inline-flex items-center border border-border rounded px-4 py-2 text-sm text-ink hover:border-cyan transition-colors whitespace-nowrap" />
 
-          <Link to="/wishlist" onClick={closeMenus} className={iconBtn} aria-label="Wishlist">
+          <Link to="/wishlist" onClick={closeMenus} className={`hidden sm:flex ${iconBtn}`} aria-label="Wishlist">
             <Heart />
             {wishlist.length > 0 && <span className={badge}>{wishlist.length}</span>}
           </Link>
@@ -127,7 +127,7 @@ export default function Navbar() {
           <NavLink to="/shop" className={mobileLinkClass} end onClick={closeMenus}>Shop All</NavLink>
 
           <div className="border-b border-border">
-            <button type="button" onClick={() => setMobileCatOpen((v) => !v)} className="w-full flex items-center justify-between py-3 text-base tracking-wide text-muted">
+            <button type="button" onClick={() => setMobileCatOpen((v) => !v)} className="w-full flex items-center justify-between py-3 text-[1rem] tracking-wide text-muted">
               Categories
               <span className={`transition-transform ${mobileCatOpen ? 'rotate-180' : ''}`}>▾</span>
             </button>
