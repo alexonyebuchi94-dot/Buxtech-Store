@@ -48,7 +48,9 @@ let cache = null
 export async function getSettings() {
   if (cache) return cache
   const saved = await settingsCol.get('main')
-  cache = merge(DEFAULTS, saved?.data || {})\n  // Enforce the confirmed Rekdot support address over legacy saved settings.\n  cache.store.email = 'support@rekdot.com.ng'
+  cache = merge(DEFAULTS, saved?.data || {})
+  // Enforce the confirmed Rekdot support address over legacy saved settings.
+  cache.store.email = 'support@rekdot.com.ng'
   return cache
 }
 export async function saveSettings(patch) {
