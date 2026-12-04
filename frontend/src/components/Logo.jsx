@@ -1,7 +1,7 @@
 import { site } from '../lib/site.js'
 
 export default function Logo({ size = 32 }) {
-  if (site.store.logo) return <img src={site.store.logo} alt={site.store.name} width={size} height={size} style={{ width: size, height: size }} className="object-contain rounded" />
+  // Brand mark is a custom Rekdot monogram; it does not depend on legacy admin assets.
   return (
     <svg
       width={size}
@@ -9,19 +9,12 @@ export default function Logo({ size = 32 }) {
       viewBox="0 0 40 40"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label={site.store.name}
     >
-      <rect x="1" y="1" width="38" height="38" rx="8" fill="#12171F" stroke="#00D9FF" strokeWidth="1.5" />
-      {/* Stylized "B" built from circuit-like bars */}
-      <path
-        d="M13 10H21C23.7614 10 26 12.2386 26 15C26 17.7614 23.7614 20 21 20H13V10Z"
-        fill="#00D9FF"
-      />
-      <path
-        d="M13 20H22C24.7614 20 27 22.2386 27 25C27 27.7614 24.7614 30 22 30H13V20Z"
-        fill="#F5F7FA"
-      />
-      <circle cx="30" cy="10" r="1.5" fill="#00D9FF" />
-      <circle cx="30" cy="30" r="1.5" fill="#00D9FF" />
+      <rect x="1" y="1" width="38" height="38" rx="3" fill="#101722" stroke="#7897C8" strokeWidth="1" />
+      <path d="M10 9H22.2C28.1 9 31 12.1 31 17.1C31 20.7 29.1 23.1 25.8 24.2L31.5 31H24.4L19.4 24.8H16.4V31H10V9Z" fill="#F4F5F7" />
+      <path d="M16.4 14.8V19.5H21.8C23.6 19.5 24.5 18.7 24.5 17.1C24.5 15.6 23.6 14.8 21.8 14.8H16.4Z" fill="#7897C8" />
     </svg>
   )
 }
