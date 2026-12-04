@@ -5,7 +5,7 @@ export default function TermsConditions() {
       <div className="space-y-5 text-muted leading-relaxed">
         <p>Last updated: August 2026</p>
         <p>
-          By placing an order on BuxTech, you agree to provide accurate delivery and contact
+          By placing an order on Rekdot, you agree to provide accurate delivery and contact
           information, and to complete payment through the checkout process before your order
           is processed.
         </p>
@@ -18,14 +18,14 @@ export default function TermsConditions() {
           or circumstances outside our control.
         </p>
         <p>
-          BuxTech reserves the right to cancel or refuse any order, including in cases of
+          Rekdot reserves the right to cancel or refuse any order, including in cases of
           suspected fraud, pricing errors, or stock unavailability — in which case a full
           refund will be issued.
         </p>
         <p>
           Questions about these terms can be sent to{' '}
-          <a href="mailto:buxtech27@gmail.com" className="text-cyan hover:underline">
-            buxtech27@gmail.com
+          <a href="mailto:support@rekdot.com.ng" className="text-cyan hover:underline">
+            support@rekdot.com.ng
           </a>.
         </p>
       </div>
