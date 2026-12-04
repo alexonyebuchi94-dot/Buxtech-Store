@@ -3,38 +3,38 @@
 @tailwind utilities;
 
 :root {
-  --c-base: 7 11 19;
-  --c-surface: 13 20 32;
-  --c-surface-hover: 20 29 44;
-  --c-border: 35 48 68;
-  --c-cyan: 45 126 246;
-  --c-violet: 37 99 235;
-  --c-ink: 242 246 252;
-  --c-muted: 145 158 178;
+  --c-base: 9 13 20;
+  --c-surface: 15 22 32;
+  --c-surface-hover: 22 30 42;
+  --c-border: 38 49 65;
+  --c-cyan: 120 151 200;
+  --c-violet: 99 125 171;
+  --c-ink: 242 244 247;
+  --c-muted: 151 162 177;
   color-scheme: dark;
 }
 
 :root[data-theme='light'] {
-  --c-base: 246 248 251;
+  --c-base: 247 248 250;
   --c-surface: 255 255 255;
-  --c-surface-hover: 238 242 247;
-  --c-border: 218 225 234;
-  --c-cyan: 31 100 210;
-  --c-violet: 37 99 235;
-  --c-ink: 18 27 41;
-  --c-muted: 93 108 128;
+  --c-surface-hover: 239 242 246;
+  --c-border: 220 225 232;
+  --c-cyan: 67 103 158;
+  --c-violet: 80 105 151;
+  --c-ink: 23 31 43;
+  --c-muted: 95 107 123;
   color-scheme: light;
 }
 
 .dark-scope {
-  --c-base: 7 11 19;
-  --c-surface: 13 20 32;
-  --c-surface-hover: 20 29 44;
-  --c-border: 35 48 68;
-  --c-cyan: 45 126 246;
-  --c-violet: 37 99 235;
-  --c-ink: 242 246 252;
-  --c-muted: 145 158 178;
+  --c-base: 9 13 20;
+  --c-surface: 15 22 32;
+  --c-surface-hover: 22 30 42;
+  --c-border: 38 49 65;
+  --c-cyan: 120 151 200;
+  --c-violet: 99 125 171;
+  --c-ink: 242 244 247;
+  --c-muted: 151 162 177;
   color: rgb(var(--c-ink));
   color-scheme: dark;
 }
@@ -50,48 +50,48 @@ body {
 ::selection { background: rgb(var(--c-cyan)); color: #fff; }
 
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-  outline: 2px solid #4b9bff;
+  outline: 2px solid #7897C8;
   outline-offset: 3px;
 }
 .font-display {
   font-family: 'Manrope', 'Inter', system-ui, sans-serif;
-  font-weight: 750;
+  font-weight: 700;
   letter-spacing: -.035em;
 }
 .font-mono-price {
   font-family: 'Inter', system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
-  font-weight: 700;
+  font-weight: 650;
 }
 
-/* Product surfaces are intentionally quiet: hierarchy comes from the product, not effects. */
+/* Quiet, editorial product surfaces: the merchandise stays the focal point. */
 .glow-card {
   position: relative;
   overflow: hidden;
   background: rgb(var(--c-surface));
   border: 1px solid rgb(var(--c-border));
-  border-radius: 8px;
+  border-radius: 3px;
   transition: border-color .18s ease, transform .18s ease;
 }
 .glow-card:hover {
-  border-color: rgb(var(--c-cyan) / .7);
-  transform: translateY(-2px);
+  border-color: rgb(var(--c-cyan) / .65);
+  transform: translateY(-1px);
   box-shadow: none;
 }
 
-.rekdot-category { display: block; border-radius: 7px; }
+.rekdot-category { display: block; border-radius: 3px; }
 .rekdot-category-featured { min-height: 320px; }
 @media (min-width: 640px) { .rekdot-category-featured { min-height: 400px; } }
 @media (min-width: 1024px) { .rekdot-category-featured { min-height: 420px; } }
 
-/* Legacy utility names remain available to older components without restoring the old effects. */
+/* Legacy utility names remain available to older components without restoring effects. */
 .circuit-grid, .orb-drift-1, .orb-drift-2, .scan-line, .pulse-glow, .float-slow, .tilt-card { animation: none; }
 .text-glow { text-shadow: none; }
 .reveal-up, .bounce-in { animation: none; }
 
 @keyframes pulseDot {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(45, 126, 246, .45); }
-  50% { box-shadow: 0 0 0 5px rgba(45, 126, 246, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(120, 151, 200, .35); }
+  50% { box-shadow: 0 0 0 5px rgba(120, 151, 200, 0); }
 }
 .pulse-dot { animation: pulseDot 2s ease-in-out infinite; }
 
