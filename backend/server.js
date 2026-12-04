@@ -18,7 +18,7 @@ app.use(cors())
 app.use(express.json({ limit: '1mb' }))
 
 app.get('/', (req, res) => {
-  res.json({ status: 'BuxTech API is running' })
+  res.json({ status: 'Rekdot API is running' })
 })
 
 app.use('/api/products', productsRouter)
@@ -39,6 +39,6 @@ connectDB()
   .catch((err) => console.error('[startup] Product seeding failed:', err.message))
   .finally(() => {
     app.listen(PORT, () => {
-      console.log(`BuxTech backend running on port ${PORT}`)
+      console.log(`Rekdot backend running on port ${PORT}`)
     })
   })
