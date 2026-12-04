@@ -100,6 +100,7 @@ export async function sendOrderStatusEmail(order, status) {
   try {
     await resend.emails.send({
       from: FROM_EMAIL,
+      replyTo: 'support@rekdot.com.ng',
       to: order.customer.email,
       subject: `${subject} — #${order.id}`,
       html,
