@@ -41,7 +41,8 @@ export function applyConfig(cfg = {}) {
   }
   // A legacy admin configuration may still contain the previous store name/logo.
   // Keep the public storefront consistently branded without changing admin data.
-  site.store.email = 'support@rekdot.com.ng'\n  site.store.name = 'Rekdot'
+  site.store.email = 'support@rekdot.com.ng'
+  site.store.name = 'Rekdot'
   site.store.logo = ''
 }
 export const contact = () => ({ whatsapp: site.store.whatsapp, phone: site.store.phone, email: site.store.email })
