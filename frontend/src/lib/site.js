@@ -2,7 +2,7 @@
 // settings (contact details, shipping, and content) remain editable in the admin.
 export const site = {
   store: {
-    name: 'Rekdot', logo: '', email: 'buxtech27@gmail.com', phone: '+2348123590484', whatsapp: '2348123590484', address: 'Lagos, Nigeria',
+    name: 'Rekdot', logo: '', email: 'support@rekdot.com.ng', phone: '+2348123590484', whatsapp: '2348123590484', address: 'Lagos, Nigeria',
     instagram: 'https://www.instagram.com/', facebook: 'https://www.facebook.com/', x: 'https://x.com/', tiktok: 'https://www.tiktok.com/',
   },
   content: {
@@ -41,7 +41,7 @@ export function applyConfig(cfg = {}) {
   }
   // A legacy admin configuration may still contain the previous store name/logo.
   // Keep the public storefront consistently branded without changing admin data.
-  site.store.name = 'Rekdot'
+  site.store.email = 'support@rekdot.com.ng'\n  site.store.name = 'Rekdot'
   site.store.logo = ''
 }
 export const contact = () => ({ whatsapp: site.store.whatsapp, phone: site.store.phone, email: site.store.email })
