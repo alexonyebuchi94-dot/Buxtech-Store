@@ -45,8 +45,8 @@ export default function Signup() {
   return (
     <div className="max-w-sm mx-auto px-6 py-24">
       <SEO
-        title="Create an Account — BuxTech"
-        description="Create a free BuxTech account to check out faster and track your orders."
+        title="Create an Account — Rekdot"
+        description="Create a free Rekdot account to check out faster and track your orders."
         noindex
       />
       <h1 className="font-display text-3xl text-ink mb-8 tracking-wide text-center">
