@@ -49,8 +49,32 @@ export async function getSettings() {
   if (cache) return cache
   const saved = await settingsCol.get('main')
   cache = merge(DEFAULTS, saved?.data || {})
-  // Enforce the confirmed Rekdot support address over legacy saved settings.
+  // Enforce confirmed Rekdot contact details over legacy saved settings.
   cache.store.email = 'support@rekdot.com.ng'
+  cache.store.name = 'Rekdot'
+  cache.store.logo = ''
+
+  // One-time cleanup of old Buxtech promo copy and legacy banner media saved
+  // in MongoDB. Blank old slide sources so the public storefront never renders
+  // the former brand's uploaded banners. Slide titles/links remain editable.
+  let migrated = false
+  if (typeof cache.content.banner === 'string' && /buxtech|bux10/i.test(cache.content.banner)) {
+    cache.content.banner = DEFAULTS.content.banner
+    migrated = true
+  }
+  if (Array.isArray(cache.content.slides)) {
+    cache.content.slides = cache.content.slides.map((slide) => {
+      if (slide?.src) {
+        migrated = true
+        return { ...slide, src: '' }
+      }
+      return slide
+    })
+  }
+  if (migrated && saved) {
+    await settingsCol.put({ ...saved, id: 'main', data: cache })
+    console.log('[settings] Removed legacy Buxtech banner media and promo copy')
+  }
   return cache
 }
 export async function saveSettings(patch) {
