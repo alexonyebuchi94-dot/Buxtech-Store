@@ -27,7 +27,7 @@ export default function Home() {
         }}
       />
       <Hero />
-      <HomeSlider />\n      <HomeSlider />
+      <HomeSlider />
       <Reveal delay={100}><FeaturedProducts /></Reveal>
       <Reveal><TrustStrip /></Reveal>
       <Reveal><WhyShopWithUs /></Reveal>
