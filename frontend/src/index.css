@@ -226,3 +226,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 :root[data-theme='light'] .dark-scope .bg-gray-800,
 :root[data-theme='light'] .dark-scope .bg-slate-800,
 :root[data-theme='light'] .dark-scope .bg-neutral-800 { background-color: rgb(29 34 42); }
+
+/* Prevent legacy white-on-white controls in light mode. Pure white panels become
+   the theme surface, while text-white remains readable as sapphire on them. */
+:root[data-theme='light'] .bg-white { background-color: rgb(var(--c-surface)); }
+/* Keep high-contrast foregrounds on the branded cyan action surfaces. */
+:root[data-theme='light'] .bg-cyan.text-white,
+:root[data-theme='light'] .bg-cyan .text-white,
+:root[data-theme='light'] .bg-cyan.text-white\/90,
+:root[data-theme='light'] .bg-cyan .text-white\/90 { color: rgb(4 16 29); }
+:root[data-theme='light'] .dark-scope .bg-white { background-color: rgb(255 255 255); }
