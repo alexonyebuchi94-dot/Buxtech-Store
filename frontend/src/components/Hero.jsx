@@ -71,7 +71,7 @@ export default function Hero() {
       <div aria-hidden className="pointer-events-none absolute -left-40 bottom-0 h-80 w-80 rounded-full bg-violet/10 blur-3xl" />
 
       <div className="relative mx-auto grid max-w-[96rem] items-center gap-9 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-12 lg:px-8 lg:py-16">
-        <div className="max-w-2xl">
+        <div className="w-full max-w-none">
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan/25 bg-cyan/5 px-3.5 py-1.5 text-[10px] font-bold tracking-[.2em] text-cyan sm:text-xs">
             <span className="h-1.5 w-1.5 rounded-full bg-cyan shadow-[0_0_12px_rgba(10,149,255,.8)]" />
             THE REKDOT COLLECTION
