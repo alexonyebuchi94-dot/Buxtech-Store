@@ -2,11 +2,18 @@ import { createContext, useContext, useEffect, useState, useCallback } from 'rea
 
 const StoreContext = createContext(null)
 
-function usePersisted(key, initial) {
+function usePersisted(key, initial, legacyKey) {
   const [value, setValue] = useState(() => {
     try {
-      const raw = localStorage.getItem(key)
-      return raw ? JSON.parse(raw) : initial
+      const current = localStorage.getItem(key)
+      const legacy = current ? null : (legacyKey ? localStorage.getItem(legacyKey) : null)
+      const raw = current || legacy
+      if (!raw) return initial
+      const parsed = JSON.parse(raw)
+      if (legacy && legacyKey) {
+        try { localStorage.setItem(key, legacy); localStorage.removeItem(legacyKey) } catch { /* keep the recovered value in memory */ }
+      }
+      return parsed
     } catch { return initial }
   })
   useEffect(() => {
@@ -19,13 +26,13 @@ export const POINTS_PER_NAIRA = 1 / 1000 // 1 point per ₦1,000 spent
 export const NAIRA_PER_POINT = 10 // each point is worth ₦10 off
 
 export function StoreProvider({ children }) {
-  const [wishlist, setWishlist] = usePersisted('bx_wishlist', [])
-  const [compare, setCompare] = usePersisted('bx_compare', [])
-  const [recent, setRecent] = usePersisted('bx_recent', [])
-  const [theme, setTheme] = usePersisted('bx_theme', 'dark')
-  const [points, setPoints] = usePersisted('bx_points', 0)
-  const [addresses, setAddresses] = usePersisted('bx_addresses', [])
-  const [subscribed, setSubscribed] = usePersisted('bx_newsletter', null)
+  const [wishlist, setWishlist] = usePersisted('rekdot_wishlist', [], 'bx_wishlist')
+  const [compare, setCompare] = usePersisted('rekdot_compare', [], 'bx_compare')
+  const [recent, setRecent] = usePersisted('rekdot_recent', [], 'bx_recent')
+  const [theme, setTheme] = usePersisted('rekdot_theme', 'dark', 'bx_theme')
+  const [points, setPoints] = usePersisted('rekdot_points', 0, 'bx_points')
+  const [addresses, setAddresses] = usePersisted('rekdot_addresses', [], 'bx_addresses')
+  const [subscribed, setSubscribed] = usePersisted('rekdot_newsletter', null, 'bx_newsletter')
   const [toast, setToast] = useState(null)
 
   useEffect(() => { document.documentElement.dataset.theme = theme }, [theme])
