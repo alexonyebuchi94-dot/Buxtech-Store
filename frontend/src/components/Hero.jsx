@@ -78,13 +78,13 @@ export default function Hero() {
 
         <div className="relative">
           <div aria-hidden className="absolute -inset-3 rounded-[2rem] border border-white/5 bg-white/[.015] sm:-inset-4" />
-          <div className="relative grid h-[430px] grid-cols-2 grid-rows-2 gap-3 sm:h-[520px] sm:gap-4 lg:h-[590px]">
-            {a && <Tile cat={a} info={info[a.slug]} large className="row-span-2" />}
-            <div className="grid min-h-0 grid-rows-2 gap-3 sm:gap-4">
+          <div className="relative grid h-[430px] grid-cols-[1.08fr_.92fr] gap-3 sm:h-[520px] sm:gap-4 lg:h-[590px]">
+            {a && <Tile cat={a} info={info[a.slug]} large />}
+            <div className="grid min-h-0 grid-rows-3 gap-3 sm:gap-4">
               {b && <Tile cat={b} info={info[b.slug]} />}
               {c && <Tile cat={c} info={info[c.slug]} />}
+              {d && <Tile cat={d} info={info[d.slug]} />}
             </div>
-            {d && <Tile cat={d} info={info[d.slug]} className="col-span-2 min-h-[130px] sm:min-h-0" />}
           </div>
           <div className="pointer-events-none absolute -bottom-5 right-5 hidden rounded-xl border border-white/10 bg-[#080f1d]/90 px-4 py-3 shadow-2xl backdrop-blur sm:block">
             <div className="text-[10px] font-semibold tracking-[.18em] text-muted">SHOP WITH CONFIDENCE</div>
