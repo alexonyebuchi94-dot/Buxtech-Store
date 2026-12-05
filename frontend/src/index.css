@@ -6,12 +6,12 @@
    Token names (cyan / violet) are kept so every page picks up the new palette. */
 :root {
   --c-base: 14 17 22; --c-surface: 21 25 32; --c-surface-hover: 29 34 42; --c-border: 47 54 64;
-  --c-cyan: 112 151 187; --c-violet: 91 119 151; --c-ink: 235 235 232; --c-muted: 153 160 168;
+  --c-cyan: 68 132 218; --c-violet: 82 105 190; --c-ink: 235 235 232; --c-muted: 153 160 168;
   color-scheme: dark;
 }
 :root[data-theme='light'] {
   --c-base: 247 246 243; --c-surface: 253 252 249; --c-surface-hover: 239 237 232; --c-border: 221 218 210;
-  --c-cyan: 61 91 121; --c-violet: 78 99 125; --c-ink:  30 36 44; --c-muted: 111 113 116;
+  --c-cyan: 57 112 181; --c-violet: 76 94 163; --c-ink:  30 36 44; --c-muted: 111 113 116;
   color-scheme: light;
 }
 /* Header, footer and the promo bar stay dark in both themes (the logo is made for dark) */
@@ -35,7 +35,7 @@ body {
 
 /* Visible keyboard focus everywhere */
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
-  outline: 2px solid #5B7895;
+  outline: 2px solid #477FBE;
   outline-offset: 2px;
 }
 
