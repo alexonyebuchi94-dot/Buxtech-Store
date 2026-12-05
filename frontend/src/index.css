@@ -16,7 +16,7 @@
   --c-premium-blue: 25 67 132;
   color-scheme: light;
 }
-/* Header, footer and the promo bar stay dark in both themes (the logo is made for dark) */
+/* Header, footer and promo bar stay dark in both themes (the logo is made for dark) */
 .dark-scope {
   --c-base: 14 17 22; --c-surface: 21 25 32; --c-surface-hover: 29 34 42; --c-border: 47 54 64;
   --c-cyan: 112 151 187; --c-violet: 91 119 151; --c-ink: 235 235 232; --c-muted: 153 160 168;
@@ -33,7 +33,7 @@ body {
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
-/* Light mode is an editorial, blue-led premium system—not generic gray UI. */
+/* Editorial, blue-led light theme typography. */
 :root[data-theme='light'] body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -57,14 +57,26 @@ body {
   font-weight: 650;
   letter-spacing: -0.04em;
 }
-:root[data-theme='light'] .hero-serif {
-  color: rgb(var(--c-premium-blue));
-}
+:root[data-theme='light'] .hero-serif { color: rgb(var(--c-premium-blue)); }
 :root[data-theme='light'] .font-mono-price {
   color: rgb(var(--c-premium-blue));
   font-weight: 600;
 }
-/* Reduce the heavy utility weights in light mode for a more tailored finish. */
+/* Utility-based white text was designed for dark surfaces; remap in light content. */
+:root[data-theme='light'] .text-white { color: rgb(var(--c-premium-blue)); }
+:root[data-theme='light'] .text-white\/90 { color: rgb(var(--c-premium-blue) / .9); }
+:root[data-theme='light'] .text-white\/80 { color: rgb(var(--c-premium-blue) / .8); }
+:root[data-theme='light'] .text-white\/70 { color: rgb(var(--c-premium-blue) / .7); }
+:root[data-theme='light'] .text-white\/60 { color: rgb(var(--c-premium-blue) / .6); }
+:root[data-theme='light'] .text-white\/50 { color: rgb(var(--c-premium-blue) / .5); }
+/* Keep intentional white copy and icons on fixed dark header/footer sections. */
+:root[data-theme='light'] .dark-scope .text-white { color: rgb(255 255 255); }
+:root[data-theme='light'] .dark-scope .text-white\/90 { color: rgb(255 255 255 / .9); }
+:root[data-theme='light'] .dark-scope .text-white\/80 { color: rgb(255 255 255 / .8); }
+:root[data-theme='light'] .dark-scope .text-white\/70 { color: rgb(255 255 255 / .7); }
+:root[data-theme='light'] .dark-scope .text-white\/60 { color: rgb(255 255 255 / .6); }
+:root[data-theme='light'] .dark-scope .text-white\/50 { color: rgb(255 255 255 / .5); }
+/* Reduce utility font weight in light mode for a tailored finish. */
 :root[data-theme='light'] .font-black { font-weight: 700; }
 :root[data-theme='light'] .font-extrabold { font-weight: 650; }
 :root[data-theme='light'] .font-bold { font-weight: 600; }
@@ -83,23 +95,17 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   font-weight: 800;
   letter-spacing: -0.02em;
 }
-
-/* Landing hero typography: clean, confident and editorial rather than overly heavy. */
 .hero-display {
   font-family: 'Manrope', 'Plus Jakarta Sans', sans-serif;
   font-weight: 750;
   letter-spacing: -0.045em;
   text-wrap: balance;
 }
-
-/* Prices and figures: same family as the body, with aligned digits */
 .font-mono-price {
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
   font-weight: 700;
 }
-
-/* Product cards: flat, with a clear border that turns blue on hover */
 .glow-card {
   position: relative;
   background: rgb(var(--c-surface));
@@ -118,12 +124,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   box-shadow: 0 12px 26px rgba(25, 45, 75, .075);
 }
 
-/* Effects from the old look, kept as no-ops so existing pages keep working */
+/* Legacy decorative effects are intentionally quiet. */
 .circuit-grid, .orb-drift-1, .orb-drift-2, .scan-line, .pulse-glow, .float-slow, .tilt-card { animation: none; }
 .text-glow { text-shadow: none; }
 .reveal-up, .bounce-in { animation: none; }
 
-/* Small status dot (support chat only) */
 @keyframes pulseDot {
   0%, 100% { box-shadow: 0 0 0 0 rgba(10, 149, 255, .5); }
   50% { box-shadow: 0 0 0 5px rgba(10, 149, 255, 0); }
@@ -134,13 +139,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   html { scroll-behavior: auto; }
   .pulse-dot, .loader-ring, .loader-bar, .skeleton, .word-in { animation: none; }
 }
-
-/* TV / large-screen scaling */
 @media (min-width: 1920px) { html { font-size: 18px; } }
 @media (min-width: 2560px) { html { font-size: 22px; } }
 @media (min-width: 3200px) { html { font-size: 28px; } }
 
-/* Loading animation */
 @keyframes loaderSpin { to { transform: rotate(360deg); } }
 @keyframes loaderBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
 .loader-ring { animation: loaderSpin 1.1s linear infinite; }
@@ -151,7 +153,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .skeleton { background: linear-gradient(90deg, rgb(var(--c-surface)) 25%, rgb(var(--c-surface-hover)) 50%, rgb(var(--c-surface)) 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; }
 .no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { scrollbar-width: none; }
 
-/* Quiet editorial serif reserved for the landing-page statement. */
 .hero-serif {
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 400;
