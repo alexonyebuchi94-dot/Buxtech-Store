@@ -1,8 +1,8 @@
 import { Helmet } from 'react-helmet-async'
 
 const SITE_NAME = 'Rekdot'
-const SITE_URL = 'https://rekdot.com.ng'
-const DEFAULT_IMAGE = `${SITE_URL}/favicon.svg`
+const SITE_URL = 'https://www.rekdot.com.ng'
+const DEFAULT_IMAGE = `${SITE_URL}/rekdot-mark.png`
 
 export default function SEO({
   title,
