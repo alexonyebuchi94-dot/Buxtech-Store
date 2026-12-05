@@ -1,5 +1,4 @@
 import Hero from '../components/Hero.jsx'
-import HomeSlider from '../components/HomeSlider.jsx'
 import FeaturedProducts from '../components/FeaturedProducts.jsx'
 import WhyShopWithUs from '../components/WhyShopWithUs.jsx'
 import TrustStrip from '../components/TrustStrip.jsx'
@@ -7,7 +6,7 @@ import CTABanner from '../components/CTABanner.jsx'
 import Reveal from '../components/Reveal.jsx'
 import SEO from '../components/SEO.jsx'
 
-// Landing page ("/")
+// Marketing landing page ("/"). Store home and its promotional slider stay at "/home".
 export default function Home() {
   return (
     <>
@@ -27,7 +26,6 @@ export default function Home() {
         }}
       />
       <Hero />
-      <HomeSlider />
       <Reveal delay={100}><FeaturedProducts /></Reveal>
       <Reveal><TrustStrip /></Reveal>
       <Reveal><WhyShopWithUs /></Reveal>
