@@ -8,6 +8,8 @@ export const site = {
   },
   content: {
     banner: 'Free delivery on orders over ₦150,000 · Use REKDOT10 for 10% off',
+    heroHeadline: 'Technology that\nmoves you\nforward.',
+    heroDescription: 'Discover laptops, desktops, smart gadgets and gaming gear selected for the way you work, create and play.',
     rotatingWords: ['Faster.', 'Smarter.', 'Sharper.', 'Unplugged.', 'Limitless.', 'Next-Gen.', 'Powered Up.', 'Wired.', 'Always On.', 'Future-Proof.', 'Zero Lag.', 'Turbo.', 'Online.', 'Upgraded.', 'Boundless.', 'Hyper.', 'Genius.', 'In Sync.', 'Overclocked.', 'Ahead.'],
     about: '',
     footer: 'Your trusted home for laptops, desktops, tech gadgets and gaming gear. Genuine products, honest prices and support that actually answers — delivered across Nigeria.',
