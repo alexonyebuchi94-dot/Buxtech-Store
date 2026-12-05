@@ -5,8 +5,8 @@
 /* Rekdot theme tokens. Dark follows the logo: near-black navy, electric blue, white.
    Token names (cyan / violet) are kept so every page picks up the new palette. */
 :root {
-  --c-base: 6 10 20; --c-surface: 12 18 32; --c-surface-hover: 18 26 44; --c-border: 30 42 66;
-  --c-cyan: 10 149 255; --c-violet: 21 94 239; --c-ink: 245 247 250; --c-muted: 140 152 175;
+  --c-base: 14 17 22; --c-surface: 21 25 32; --c-surface-hover: 29 34 42; --c-border: 47 54 64;
+  --c-cyan: 112 151 187; --c-violet: 91 119 151; --c-ink: 235 235 232; --c-muted: 153 160 168;
   color-scheme: dark;
 }
 :root[data-theme='light'] {
@@ -16,8 +16,8 @@
 }
 /* Header, footer and the promo bar stay dark in both themes (the logo is made for dark) */
 .dark-scope {
-  --c-base: 6 10 20; --c-surface: 12 18 32; --c-surface-hover: 18 26 44; --c-border: 30 42 66;
-  --c-cyan: 10 149 255; --c-violet: 21 94 239; --c-ink: 245 247 250; --c-muted: 140 152 175;
+  --c-base: 14 17 22; --c-surface: 21 25 32; --c-surface-hover: 29 34 42; --c-border: 47 54 64;
+  --c-cyan: 112 151 187; --c-violet: 91 119 151; --c-ink: 235 235 232; --c-muted: 153 160 168;
   color-scheme: dark;
   color: rgb(var(--c-ink));
 }
@@ -31,7 +31,7 @@ body {
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
-::selection { background: rgb(var(--c-cyan)); color: #060A14; }
+::selection { background: rgb(var(--c-cyan) / .7); color: #10151b; }
 
 /* Visible keyboard focus everywhere */
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
@@ -69,7 +69,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   overflow: hidden;
   transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
 }
-.glow-card:hover { border-color: rgb(var(--c-cyan) / .55); box-shadow: 0 12px 28px rgba(35, 45, 58, .07); transform: translateY(-2px); }
+.glow-card:hover { border-color: rgb(var(--c-cyan) / .48); box-shadow: 0 12px 28px rgba(0, 0, 0, .16); transform: translateY(-2px); }
 
 /* Effects from the old look, kept as no-ops so existing pages keep working */
 .circuit-grid, .orb-drift-1, .orb-drift-2, .scan-line, .pulse-glow, .float-slow, .tilt-card { animation: none; }
