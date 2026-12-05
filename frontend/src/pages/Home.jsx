@@ -1,4 +1,4 @@
-import Hero from '../components/Hero.jsx'
+import Hero from '../components/Hero.jsx'\nimport HomeSlider from '../components/HomeSlider.jsx'
 import FeaturedProducts from '../components/FeaturedProducts.jsx'
 import WhyShopWithUs from '../components/WhyShopWithUs.jsx'
 import TrustStrip from '../components/TrustStrip.jsx'
@@ -25,7 +25,7 @@ export default function Home() {
           telephone: '+2348123590484',
         }}
       />
-      <Hero />
+      <Hero />\n      <HomeSlider />
       <Reveal delay={100}><FeaturedProducts /></Reveal>
       <Reveal><TrustStrip /></Reveal>
       <Reveal><WhyShopWithUs /></Reveal>
