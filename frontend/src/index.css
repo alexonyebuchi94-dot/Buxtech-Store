@@ -10,8 +10,8 @@
   color-scheme: dark;
 }
 :root[data-theme='light'] {
-  --c-base: 244 247 252; --c-surface: 255 255 255; --c-surface-hover: 236 241 249; --c-border: 214 223 237;
-  --c-cyan: 0 114 229; --c-violet: 21 94 239; --c-ink: 10 18 36; --c-muted: 85 98 122;
+  --c-base: 247 246 243; --c-surface: 253 252 249; --c-surface-hover: 239 237 232; --c-border: 221 218 210;
+  --c-cyan: 61 91 121; --c-violet: 78 99 125; --c-ink:  30 36 44; --c-muted: 111 113 116;
   color-scheme: light;
 }
 /* Header, footer and the promo bar stay dark in both themes (the logo is made for dark) */
@@ -35,7 +35,7 @@ body {
 
 /* Visible keyboard focus everywhere */
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
-  outline: 2px solid #0A95FF;
+  outline: 2px solid #5B7895;
   outline-offset: 2px;
 }
 
@@ -69,7 +69,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   overflow: hidden;
   transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
 }
-.glow-card:hover { border-color: rgb(var(--c-cyan)); box-shadow: 0 16px 38px rgba(10, 149, 255, .13); transform: translateY(-2px); }
+.glow-card:hover { border-color: rgb(var(--c-cyan) / .55); box-shadow: 0 12px 28px rgba(35, 45, 58, .07); transform: translateY(-2px); }
 
 /* Effects from the old look, kept as no-ops so existing pages keep working */
 .circuit-grid, .orb-drift-1, .orb-drift-2, .scan-line, .pulse-glow, .float-slow, .tilt-card { animation: none; }
