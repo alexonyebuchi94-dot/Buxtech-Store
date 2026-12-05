@@ -27,7 +27,7 @@ export default function StoreHome() {
 
   return (
     <>
-      <SEO title="Store Home — BuxTech" description="New arrivals, flash sale and recommended tech at BuxTech — laptops, desktops, gadgets and gaming gear in Nigeria." path="/home" />
+      <SEO title="Store Home — Rekdot" description="Discover new arrivals, featured deals and recommended laptops, desktops, gadgets and gaming gear at Rekdot, Nigeria." path="/home" />
       <HomeSlider />
       <FlashSale onQuickView={setQv} />
       <ProductRail title="NEW ARRIVALS" items={newest} link="/shop" onQuickView={setQv} />
