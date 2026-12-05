@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { fetchProducts } from '../api/products.js'
 import { categories } from '../data/products.js'
 import { naira } from '../lib/config.js'
+import { site } from '../lib/site.js'
 import RotatingWords from './RotatingWords.jsx'
 
 const assurances = ['Brand new and sealed', '1-year warranty', 'Tracked delivery across Nigeria']
@@ -52,11 +53,11 @@ export default function Hero() {
     fetchProducts()
       .then((all) => {
         const next = {}
-        for (const c of categories) {
-          const inCat = all.filter((p) => p.category === c.slug)
+        for (const category of categories) {
+          const inCat = all.filter((p) => p.category === category.slug)
           if (!inCat.length) continue
           const pick = inCat.find((p) => p.featured && p.images?.[0]) || inCat.find((p) => p.images?.[0])
-          next[c.slug] = { image: pick?.images?.[0], from: Math.min(...inCat.map((p) => p.price)) }
+          next[category.slug] = { image: pick?.images?.[0], from: Math.min(...inCat.map((p) => p.price)) }
         }
         setInfo(next)
       })
@@ -64,6 +65,8 @@ export default function Hero() {
   }, [])
 
   const [a, b, c, d] = categories
+  const headline = site.content.heroHeadline || 'Technology that\nmoves you\nforward.'
+  const description = site.content.heroDescription || 'Discover laptops, desktops, smart gadgets and gaming gear selected for the way you work, create and play.'
 
   return (
     <section className="relative isolate overflow-hidden bg-base">
@@ -76,12 +79,12 @@ export default function Hero() {
             <span className="h-1.5 w-1.5 rounded-full bg-cyan shadow-[0_0_12px_rgba(10,149,255,.8)]" />
             THE REKDOT COLLECTION
           </div>
-          <h1 className="hero-display w-full text-[clamp(3.4rem,6.7vw,7rem)] leading-[0.98] tracking-[-0.045em] text-ink text-left">
-            Technology that<br className="hidden sm:block" /> moves you<br className="hidden sm:block" /> forward.
+          <h1 className="hero-display w-full whitespace-pre-line text-[clamp(3.4rem,6.7vw,7rem)] leading-[0.98] tracking-[-0.045em] text-ink text-left">
+            {headline}
           </h1>
           <RotatingWords className="mt-4" />
           <p className="mt-5 max-w-lg text-base leading-7 text-muted sm:text-lg">
-            Discover laptops, desktops, smart gadgets and gaming gear selected for the way you work, create and play.
+            {description}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/shop" className="rounded-lg bg-cyan px-7 py-3.5 text-sm font-bold text-[#04101d] shadow-[0_10px_28px_rgba(10,149,255,.22)] transition hover:-translate-y-0.5 hover:brightness-110">Explore the store <span aria-hidden>↗</span></Link>
