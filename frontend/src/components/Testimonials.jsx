@@ -4,7 +4,7 @@ export default function Testimonials() {
   return (
     <section className="bg-surface border-y border-border py-20">
       <div className="max-w-7xl mx-auto px-6">
-        <h2 className="font-display text-3xl text-ink mb-10 tracking-wide">WHAT CUSTOMERS SAY</h2>
+        <h2 className="font-display text-3xl text-ink mb-10">What customers say</h2>
         <div className="grid md:grid-cols-3 gap-6">
           {testimonials.map((t, idx) => (
             <div key={idx} className="border border-border rounded-lg p-6 bg-base">

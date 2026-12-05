@@ -3,32 +3,20 @@ import { useEffect, useState } from 'react'
 import { fetchProducts } from '../api/products.js'
 import { categories } from '../data/products.js'
 import { naira } from '../lib/config.js'
+import RotatingWords from './RotatingWords.jsx'
 
-const CATEGORY_LABELS = { laptop: 'Laptops', desktop: 'Desktops', 'tech-gadgets': 'Smart gadgets', 'gaming-gadgets': 'Gaming & play' }
+const assurances = ['Brand new and sealed', '1-year warranty', 'Tracked delivery across Nigeria']
 
-function CategoryTile({ category, info, featured = false }) {
-  const label = CATEGORY_LABELS[category.slug] || category.name
+function Tile({ cat, info, className = '', large = false }) {
   return (
-    <Link
-      to={`/shop?category=${category.slug}`}
-      aria-label={`Shop ${label}`}
-      className={`rekdot-category group relative min-h-[150px] sm:min-h-[190px] overflow-hidden border border-white/10 bg-[#111a29] ${featured ? 'rekdot-category-featured' : ''}`}
-    >
+    <Link to={`/shop?category=${cat.slug}`} className={`group relative overflow-hidden rounded-xl bg-surface border border-border ${className}`}>
       {info?.image && (
-        <img
-          src={info.image}
-          alt=""
-          loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
-        />
+        <img src={info.image} alt="" className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
       )}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#080d15]/90 via-[#080d15]/18 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:p-5 text-white">
-        <div>
-          <h2 className={`font-display leading-tight font-semibold tracking-tight ${featured ? 'text-2xl sm:text-3xl' : 'text-lg sm:text-xl'}`}>{label}</h2>
-          {info?.from != null && <p className="mt-2 text-xs text-white/75">Starting at {naira(info.from)}</p>}
-        </div>
-        <span aria-hidden="true" className="mb-1 flex h-8 w-8 shrink-0 items-center justify-center border border-white/40 text-base transition-colors group-hover:bg-white group-hover:text-[#101722]">↗</span>
+      <div className="absolute inset-0 bg-gradient-to-t from-[#060A14]/90 via-[#060A14]/25 to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5 text-white">
+        <div className={`font-display ${large ? 'text-2xl sm:text-3xl' : 'text-[1rem] sm:text-xl'}`}>{cat.name}</div>
+        {info?.from != null && <div className="text-xs sm:text-sm text-white/80 mt-0.5">From {naira(info.from)}</div>}
       </div>
     </Link>
   )
@@ -38,60 +26,55 @@ export default function Hero() {
   const [info, setInfo] = useState({})
 
   useEffect(() => {
-    let active = true
     fetchProducts()
       .then((all) => {
-        if (!active) return
         const next = {}
-        for (const category of categories) {
-          const inCategory = all.filter((product) => product.category === category.slug)
-          if (!inCategory.length) continue
-          const pick = inCategory.find((product) => product.featured && product.images?.[0]) || inCategory.find((product) => product.images?.[0])
-          next[category.slug] = {
-            image: pick?.images?.[0],
-            from: Math.min(...inCategory.map((product) => product.price)),
-          }
+        for (const c of categories) {
+          const inCat = all.filter((p) => p.category === c.slug)
+          if (!inCat.length) continue
+          const pick = inCat.find((p) => p.featured && p.images?.[0]) || inCat.find((p) => p.images?.[0])
+          next[c.slug] = { image: pick?.images?.[0], from: Math.min(...inCat.map((p) => p.price)) }
         }
         setInfo(next)
       })
       .catch(() => {})
-    return () => { active = false }
   }, [])
 
+  const [a, b, c, d] = categories
+
   return (
-    <section className="rekdot-hero border-b border-border bg-base">
-      <div className="mx-auto grid max-w-[88rem] items-center gap-8 px-4 py-9 sm:px-6 sm:py-12 lg:grid-cols-[minmax(0,.72fr)_minmax(0,1.28fr)] lg:gap-12 lg:py-14">
-        <div className="max-w-lg">
-          <p className="mb-4 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[.2em] text-blue-300">
-            <span className="h-px w-7 bg-blue-400" /> Rekdot · Curated technology
-          </p>
-          <h1 className="font-display text-[2.55rem] font-semibold leading-[1.08] tracking-[-.04em] text-ink sm:text-5xl xl:text-[3.75rem]">
-            Technology,<br /><span className="text-blue-300">chosen well.</span>
+    <section className="relative overflow-hidden bg-base">
+      {/* One diagonal slab, taken from the slash in the Rekdot logo */}
+      <div aria-hidden className="hidden lg:block absolute top-0 right-0 h-full w-[56%] bg-violet" style={{ clipPath: 'polygon(16% 0, 100% 0, 100% 100%, 0 100%)' }} />
+
+      <div className="relative max-w-[90rem] mx-auto px-4 sm:px-6 py-10 lg:py-16 grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-14 items-center">
+        <div>
+          <h1 className="font-display text-4xl sm:text-5xl xl:text-6xl leading-[1.05] text-ink">
+            Your one-stop<br className="hidden sm:block" /> gadget store.
           </h1>
-          <p className="mt-5 max-w-md text-sm leading-6 text-muted sm:text-base sm:leading-7">
-            From everyday laptops to smarter setups and gaming gear, find the tech that fits your work and life—with clear prices and delivery across Nigeria.
+          <RotatingWords className="mt-4" />
+          <p className="text-muted text-lg max-w-md mt-4">
+            Laptops, desktops, tech gadgets and gaming gear. Every item is new and sealed, and we deliver across Nigeria.
           </p>
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            <Link to="/shop" className="inline-flex min-h-11 items-center justify-center bg-[#7897C8] px-5 text-sm font-semibold text-[#0b111b] transition-colors hover:bg-[#91acd7]">
-              Browse products <span className="ml-3" aria-hidden="true">→</span>
-            </Link>
-            <Link to="/about" className="inline-flex min-h-11 items-center justify-center border border-border px-5 text-sm font-medium text-ink transition-colors hover:border-blue-300">
-              Our approach
-            </Link>
+          <div className="flex flex-wrap gap-3 mt-8">
+            <Link to="/shop" className="bg-cyan text-base font-semibold px-7 py-3.5 rounded-lg hover:brightness-110 transition">Shop all products</Link>
+            <Link to="/home#flash-sale" className="border border-border text-ink font-semibold px-7 py-3.5 rounded-lg hover:border-cyan hover:text-cyan transition-colors">See today’s deals</Link>
           </div>
-          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 border-t border-border pt-5 text-xs text-muted">
-            <span><span className="mr-2 text-blue-300">01</span>Product details upfront</span>
-            <span><span className="mr-2 text-blue-300">02</span>Support after purchase</span>
-            <span><span className="mr-2 text-blue-300">03</span>Nigeria-wide delivery</span>
-          </div>
+          <ul className="mt-8 space-y-2 text-sm text-muted">
+            {assurances.map((t) => (
+              <li key={t} className="flex items-center gap-2">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="text-cyan shrink-0" aria-hidden><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                {t}
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div id="shop-by-category" className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-12">
-          {categories.slice(0, 4).map((category, index) => (
-            <div key={category.slug} className={index === 0 ? 'col-span-2 lg:col-span-7 lg:row-span-2' : 'col-span-1 lg:col-span-5'}>
-              <CategoryTile category={category} info={info[category.slug]} featured={index === 0} />
-            </div>
-          ))}
+        <div className="grid grid-cols-3 grid-rows-[1.3fr_1fr] gap-3 sm:gap-4 h-[380px] sm:h-[480px] lg:h-[500px]">
+          {a && <Tile cat={a} info={info[a.slug]} large className="col-span-3" />}
+          {b && <Tile cat={b} info={info[b.slug]} />}
+          {c && <Tile cat={c} info={info[c.slug]} />}
+          {d && <Tile cat={d} info={info[d.slug]} />}
         </div>
       </div>
     </section>

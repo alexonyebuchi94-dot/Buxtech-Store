@@ -23,7 +23,7 @@ export const Card = ({ className = '', ...p }) => <div {...p} className={cx('bg-
 export function PageHeader({ title, sub, children }) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
-      <div><h1 className="font-display text-2xl sm:text-3xl text-ink tracking-wide">{title}</h1>{sub && <p className="text-muted text-sm mt-1">{sub}</p>}</div>
+      <div><h1 className="font-display text-2xl sm:text-3xl text-ink">{title}</h1>{sub && <p className="text-muted text-sm mt-1">{sub}</p>}</div>
       <div className="flex gap-2 flex-wrap">{children}</div>
     </div>
   )
@@ -32,7 +32,7 @@ export function PageHeader({ title, sub, children }) {
 export function Stat({ label, value, sub, tone }) {
   return (
     <Card>
-      <div className="text-muted text-xs uppercase tracking-wider">{label}</div>
+      <div className="text-muted text-sm">{label}</div>
       <div className={cx('font-mono-price text-2xl sm:text-3xl mt-1', tone === 'warn' ? 'text-amber-400' : 'text-cyan')}>{value}</div>
       {sub && <div className="text-muted text-xs mt-1">{sub}</div>}
     </Card>
@@ -98,7 +98,7 @@ export function Toggle({ checked, onChange, label, hint }) {
   return (
     <label className="flex items-start gap-3 cursor-pointer select-none">
       <button type="button" role="switch" aria-checked={checked} onClick={() => onChange(!checked)} className={cx('mt-0.5 w-10 h-6 rounded-full border transition-colors shrink-0 relative', checked ? 'bg-cyan border-cyan' : 'bg-base border-border')}>
-        <span className={cx('absolute top-0.5 w-4.5 h-4.5 rounded-full transition-all', checked ? 'left-[1.15rem] bg-[#0A0E14]' : 'left-0.5 bg-muted')} style={{ width: 18, height: 18 }} />
+        <span className={cx('absolute top-0.5 w-4.5 h-4.5 rounded-full transition-all', checked ? 'left-[1.15rem] bg-[#060A14]' : 'left-0.5 bg-muted')} style={{ width: 18, height: 18 }} />
       </button>
       <span><span className="text-sm text-ink block">{label}</span>{hint && <span className="text-xs text-muted block">{hint}</span>}</span>
     </label>

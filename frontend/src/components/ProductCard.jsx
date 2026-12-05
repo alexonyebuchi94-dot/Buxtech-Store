@@ -13,7 +13,7 @@ export default function ProductCard({ product, onQuickView }) {
   const out = product.stock <= 0
   const off = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0
 
-  const chip = 'w-8 h-8 rounded bg-base border border-border flex items-center justify-center transition-colors'
+  const chip = 'w-8 h-8 rounded-full bg-base/80 backdrop-blur border border-border flex items-center justify-center transition-colors'
 
   return (
     <div className="glow-card flex flex-col">

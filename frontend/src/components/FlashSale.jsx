@@ -32,7 +32,7 @@ export default function FlashSale({ onQuickView }) {
         <div className="relative flex flex-wrap items-end justify-between gap-4 mb-6">
           <div>
             <div className="text-cyan font-mono-price text-xs tracking-widest mb-1 flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-cyan pulse-dot" />FLASH SALE · DEAL OF THE DAY</div>
-            <h2 className="font-display text-2xl sm:text-4xl text-ink">ENDS IN</h2>
+            <h2 className="font-display text-2xl sm:text-4xl text-ink">Ends in</h2>
           </div>
           <div className="flex gap-2 font-mono-price" role="timer" aria-label="Time left on the flash sale">
             {[['HRS', h], ['MIN', m], ['SEC', s]].map(([l, v]) => (

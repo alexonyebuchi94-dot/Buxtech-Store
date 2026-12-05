@@ -81,7 +81,7 @@ export default function InstallAppButton({ className = '' }) {
             className="bg-surface border border-border rounded-lg p-6 max-w-sm w-full"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="font-display text-lg text-ink mb-3 tracking-wide">INSTALL BUXTECH</h3>
+            <h3 className="font-display text-lg text-ink mb-3">Install Rekdot</h3>
             <ol className="text-sm text-muted space-y-2 list-decimal list-inside mb-4">
               <li>Tap the Share icon <span className="text-ink">⬆️</span> in Safari's toolbar</li>
               <li>Scroll down and tap <span className="text-ink">"Add to Home Screen"</span></li>

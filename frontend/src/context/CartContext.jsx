@@ -8,7 +8,7 @@ const KEY = 'bx_cart'
 
 // Demo-only promo codes. On the live site codes come from the admin portal (Promo Codes). type: percent | fixed | freeship
 export const PROMOS = {
-  BUX10: { type: 'percent', value: 10, label: '10% off your order' },
+  REKDOT10: { type: 'percent', value: 10, label: '10% off your order' },
   WELCOME5: { type: 'percent', value: 5, label: '5% welcome discount' },
   SAVE5000: { type: 'fixed', value: 5000, label: '₦5,000 off' },
   FREESHIP: { type: 'freeship', value: 0, label: 'Free delivery' },

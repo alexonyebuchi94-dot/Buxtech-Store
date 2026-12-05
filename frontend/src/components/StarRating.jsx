@@ -17,8 +17,8 @@ export default function StarRating({ value = 0, onChange, size = 18 }) {
             width={size}
             height={size}
             viewBox="0 0 24 24"
-            fill={star <= value ? '#00D9FF' : 'none'}
-            stroke={star <= value ? '#00D9FF' : '#8B95A5'}
+            fill={star <= value ? '#0A95FF' : 'none'}
+            stroke={star <= value ? '#0A95FF' : '#8B95A5'}
             strokeWidth="1.5"
           >
             <polygon points="12 2 15 9 22 9.5 17 14.5 18.5 22 12 18 5.5 22 7 14.5 2 9.5 9 9" />

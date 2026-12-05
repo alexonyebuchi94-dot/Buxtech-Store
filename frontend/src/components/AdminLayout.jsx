@@ -53,8 +53,8 @@ export default function AdminLayout() {
       <div className="min-h-screen bg-base flex">
         {open && <div className="fixed inset-0 bg-black/60 z-40 lg:hidden" onClick={() => setOpen(false)} />}
         <aside className={`fixed lg:sticky top-0 z-50 h-screen w-64 shrink-0 bg-surface border-r border-border flex flex-col transition-transform ${open ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
-          <div className="flex items-center gap-2 px-5 py-4 border-b border-border font-display text-xl text-ink tracking-wider">
-            <Logo size={24} />Rek<span className="text-cyan">dot</span>
+          <div className="flex items-center gap-2 px-5 py-4 border-b border-border font-display text-xl text-ink">
+            <Logo size={24} /><span>Rek<span className="text-cyan">dot</span></span>
             <span className="text-muted text-xs font-sans tracking-normal ml-1">Admin</span>
           </div>
           <nav className="flex-1 overflow-y-auto p-3 space-y-1" aria-label="Admin sections">
@@ -69,7 +69,7 @@ export default function AdminLayout() {
         <div className="flex-1 min-w-0 flex flex-col">
           <header className="lg:hidden sticky top-0 z-30 bg-base/90 backdrop-blur border-b border-border flex items-center justify-between px-4 py-3">
             <button onClick={() => setOpen(true)} aria-label="Open menu" className="w-9 h-9 border border-border rounded text-ink">☰</button>
-            <span className="font-display text-ink tracking-wider">Rek<span className="text-cyan">dot</span> <span className="text-muted text-xs font-sans">Admin</span></span>
+            <span className="font-display text-ink">Rek<span className="text-cyan">dot</span> <span className="text-muted text-xs font-sans">Admin</span></span>
             <button onClick={logout} className="text-xs text-muted">Log out</button>
           </header>
           <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[90rem] w-full mx-auto"><Outlet /></main>

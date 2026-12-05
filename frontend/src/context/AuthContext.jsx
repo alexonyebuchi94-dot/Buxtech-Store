@@ -2,7 +2,7 @@ import { createContext, useContext, useState, useEffect } from 'react'
 import * as authApi from '../api/auth.js'
 
 const AuthContext = createContext(null)
-const TOKEN_KEY = 'buxtech_customer_token'
+const TOKEN_KEY = 'rekdot_customer_token'
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)

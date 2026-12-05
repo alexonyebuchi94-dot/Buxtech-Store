@@ -13,13 +13,13 @@ const socials = () => [
 
 export default function Footer() {
   return (
-    <footer className="bg-surface border-t border-border mt-24">
+    <footer className="dark-scope bg-surface border-t border-border mt-24">
       <div className="max-w-[90rem] mx-auto px-4 sm:px-6 pt-10"><TrustBadges /></div>
       <div className="max-w-[90rem] mx-auto px-4 sm:px-6 py-12 grid grid-cols-2 lg:grid-cols-5 gap-10">
         <div className="col-span-2 lg:col-span-2">
-          <div className="flex items-center gap-2 font-display text-2xl text-ink tracking-wider mb-3">
-            <Logo size={28} />
-            Rek<span className="text-cyan">dot</span>
+          <div className="flex items-center gap-2.5 mb-3">
+            <Logo size={38} />
+            <span className="font-display italic text-2xl text-ink leading-none">Rek<span className="text-cyan">dot</span></span>
           </div>
           <p className="text-muted text-sm leading-relaxed mb-3 max-w-sm">{site.content.footer}</p>
           <div className="text-muted text-xs space-y-1 mb-4">
@@ -73,7 +73,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-border py-6 text-center text-xs text-muted px-4">
-        © {new Date().getFullYear()} {site.store.name}. All rights reserved. · Power your world.
+        © {new Date().getFullYear()} {site.store.name}. All rights reserved. · Your one-stop gadget store.
       </div>
     </footer>
   )

@@ -21,7 +21,7 @@ export default function CategoryStrip() {
 
   return (
     <section className="max-w-[90rem] mx-auto px-4 sm:px-6 py-20">
-      <h2 className="font-display text-3xl text-ink mb-8 tracking-wide">SHOP BY CATEGORY</h2>
+      <h2 className="font-display text-3xl text-ink mb-8">Shop by category</h2>
       <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-6">
         {categories.map((cat) => (
           <Link

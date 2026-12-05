@@ -2,7 +2,7 @@ import { Helmet } from 'react-helmet-async'
 
 const SITE_NAME = 'Rekdot'
 const SITE_URL = 'https://rekdot.com.ng'
-const DEFAULT_IMAGE = `${SITE_URL}/rekdot-icon.svg`
+const DEFAULT_IMAGE = `${SITE_URL}/favicon.svg`
 
 export default function SEO({
   title,
@@ -13,7 +13,7 @@ export default function SEO({
   noindex = false,
   jsonLd = null,
 }) {
-  const fullTitle = title || `${SITE_NAME} | Laptops, Desktops & Tech Gadgets in Nigeria`
+  const fullTitle = title || `${SITE_NAME} — Your One-Stop Gadget Store`
   const canonical = `${SITE_URL}${path}`
 
   return (

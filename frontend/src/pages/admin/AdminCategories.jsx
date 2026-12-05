@@ -42,7 +42,7 @@ export default function AdminCategories() {
   }
   return (
     <>
-      <PageHeader title="CATEGORIES" sub="Categories and sub-categories shown in the store menu and shop filters"><Btn variant="primary" onClick={() => setEditing('new')}>+ Add category</Btn></PageHeader>
+      <PageHeader title="Categories" sub="Categories and sub-categories shown in the store menu and shop filters"><Btn variant="primary" onClick={() => setEditing('new')}>+ Add category</Btn></PageHeader>
       <Loading loading={loading} error={error}>
         {data?.length === 0 ? <Empty>No categories yet.</Empty> : (
           <div className="grid md:grid-cols-2 gap-4">

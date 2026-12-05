@@ -17,7 +17,7 @@ export default function TechStory() {
       <section className="max-w-[90rem] mx-auto px-4 sm:px-6 py-16">
         <div className="text-center mb-10">
           <div className="text-cyan font-mono-price text-xs tracking-widest mb-2">THE BIG IDEA</div>
-          <h2 className="font-display text-3xl sm:text-5xl text-ink">TECH, EXPLAINED</h2>
+          <h2 className="font-display text-3xl sm:text-5xl text-ink">Tech, explained</h2>
         </div>
         <div className="grid md:grid-cols-3 gap-5">
           {blocks.map((b) => (
@@ -30,7 +30,7 @@ export default function TechStory() {
         </div>
       </section>
       <section className="max-w-[90rem] mx-auto px-4 sm:px-6 py-12">
-        <h2 className="font-display text-2xl sm:text-3xl text-ink text-center mb-8">WORDS THAT SHAPED TECH</h2>
+        <h2 className="font-display text-2xl sm:text-3xl text-ink text-center mb-8">Words that shaped tech</h2>
         <div className="grid sm:grid-cols-2 gap-5">
           {quotes.map((x) => (
             <figure key={x.a} className="border-l-2 border-cyan pl-5 py-2">

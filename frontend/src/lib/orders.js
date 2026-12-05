@@ -86,7 +86,7 @@ export function invoiceHtml(o) {
   const rows = (o.items || []).map((i) => `<tr><td>${i.name}</td><td style="text-align:center">${i.qty}</td><td style="text-align:right">${naira(i.price)}</td><td style="text-align:right">${naira(i.price * i.qty)}</td></tr>`).join('')
   const vatLine = o.vat > 0 ? line('VAT', naira(o.vat)) : ''
   const line = (l, v) => `<tr><td colspan="3" style="text-align:right;color:#555">${l}</td><td style="text-align:right">${v}</td></tr>`
-  return `<!doctype html><html><head><meta charset="utf-8"><title>Invoice ${o.id}</title><style>body{font-family:Arial,sans-serif;max-width:760px;margin:30px auto;padding:0 20px;color:#111}h1{margin:0;letter-spacing:3px}table{width:100%;border-collapse:collapse;margin-top:20px}th{background:#0A0E14;color:#00D9FF;padding:8px;text-align:left}td{padding:8px;border-bottom:1px solid #ddd}.tot td{font-weight:700;font-size:1.1em;border-top:2px solid #111}.top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #00D9FF;padding-bottom:14px}</style></head><body>
+  return `<!doctype html><html><head><meta charset="utf-8"><title>Invoice ${o.id}</title><style>body{font-family:Arial,sans-serif;max-width:760px;margin:30px auto;padding:0 20px;color:#111}h1{margin:0;letter-spacing:3px}table{width:100%;border-collapse:collapse;margin-top:20px}th{background:#060A14;color:#0A95FF;padding:8px;text-align:left}td{padding:8px;border-bottom:1px solid #ddd}.tot td{font-weight:700;font-size:1.1em;border-top:2px solid #111}.top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #0A95FF;padding-bottom:14px}</style></head><body>
 <div class="top"><div><h1>${String(site.store.name).toUpperCase()}</h1><div style="color:#555;font-size:13px">${site.store.address} · ${site.store.email} · ${site.store.phone}</div></div><div style="text-align:right"><b>INVOICE</b><br>#${o.id}<br>${new Date(o.createdAt).toLocaleDateString('en-NG', { day: 'numeric', month: 'long', year: 'numeric' })}</div></div>
 <p><b>Bill to:</b><br>${o.customer?.name || ''}<br>${o.customer?.email || ''} · ${o.customer?.phone || ''}<br>${o.customer?.address || ''}, ${o.customer?.city || ''}, ${o.customer?.state || ''}</p>
 <table><tr><th>Item</th><th style="text-align:center">Qty</th><th style="text-align:right">Price</th><th style="text-align:right">Amount</th></tr>${rows}
@@ -99,7 +99,7 @@ export function downloadInvoice(o) {
   const html = invoiceHtml(o)
   const blob = new Blob([html], { type: 'text/html' })
   const a = document.createElement('a')
-  a.href = URL.createObjectURL(blob); a.download = `BuxTech-invoice-${o.id}.html`
+  a.href = URL.createObjectURL(blob); a.download = `Rekdot-invoice-${o.id}.html`
   document.body.appendChild(a); a.click(); a.remove()
   setTimeout(() => URL.revokeObjectURL(a.href), 2000)
 }

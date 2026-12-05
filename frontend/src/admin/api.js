@@ -1,6 +1,6 @@
 import { API_BASE } from '../lib/config.js'
 
-const KEY = 'buxtech_admin_token'
+const KEY = 'rekdot_admin_token'
 export const getToken = () => sessionStorage.getItem(KEY)
 export const setToken = (t) => sessionStorage.setItem(KEY, t)
 export const clearToken = () => sessionStorage.removeItem(KEY)

@@ -26,12 +26,12 @@ export default function AdminContent() {
 
   return (
     <>
-      <PageHeader title="WEBSITE CONTENT" sub="Edit what visitors see — no code needed"><Btn variant="primary" onClick={save} disabled={busy || !c}>{busy ? 'Saving…' : 'Save all changes'}</Btn></PageHeader>
+      <PageHeader title="Website content" sub="Edit what visitors see — no code needed"><Btn variant="primary" onClick={save} disabled={busy || !c}>{busy ? 'Saving…' : 'Save all changes'}</Btn></PageHeader>
       <Loading loading={loading || !c} error={error}>
         {c && (
           <div className="space-y-6">
             <Card className="space-y-4">
-              <div className="flex items-center justify-between"><h2 className="font-display text-lg text-ink">HOME SLIDER · VIDEOS & FLYERS</h2><Btn onClick={() => set('slides', [...c.slides, { type: 'video', title: 'New slide', sub: '', src: '', to: '/shop' }])}>+ Add slide</Btn></div>
+              <div className="flex items-center justify-between"><h2 className="font-display text-lg text-ink">Home slider · videos & flyers</h2><Btn onClick={() => set('slides', [...c.slides, { type: 'video', title: 'New slide', sub: '', src: '', to: '/shop' }])}>+ Add slide</Btn></div>
               <p className="text-xs text-muted">Upload an MP4 for video slides or an image for flyers. Slides without media show a placeholder card.</p>
               <div className="grid lg:grid-cols-2 gap-4">
                 {c.slides.map((s, i) => (
@@ -52,21 +52,21 @@ export default function AdminContent() {
 
             <div className="grid lg:grid-cols-2 gap-6">
               <Card className="space-y-4">
-                <h2 className="font-display text-lg text-ink">LANDING PAGE & BANNER</h2>
+                <h2 className="font-display text-lg text-ink">Landing page & banner</h2>
                 <Field label="Rotating hero words" hint="One per line — shown in random order">{area('words', 8)}</Field>
                 <Field label="Banner text (top of every page)"><input className={inputCls} value={c.banner} onChange={(e) => set('banner', e.target.value)} /></Field>
               </Card>
               <Card className="space-y-4">
-                <h2 className="font-display text-lg text-ink">FOOTER</h2>
+                <h2 className="font-display text-lg text-ink">Footer</h2>
                 <Field label="Footer text">{area('footer', 4)}</Field>
                 <p className="text-xs text-muted">Social links and contact details live under Settings.</p>
               </Card>
               <Card className="space-y-4 lg:col-span-2">
-                <h2 className="font-display text-lg text-ink">ABOUT US PAGE</h2>
+                <h2 className="font-display text-lg text-ink">About us page</h2>
                 <Field label="About Us text" hint="Separate paragraphs with a blank line. Leave empty to keep the original text.">{area('about', 9)}</Field>
               </Card>
               <Card className="space-y-4 lg:col-span-2">
-                <h2 className="font-display text-lg text-ink">CUSTOMER SERVICE PAGE</h2>
+                <h2 className="font-display text-lg text-ink">Customer service page</h2>
                 <Field label="Intro text"><textarea rows={3} className={inputCls} value={c.customerService.intro} onChange={(e) => set('customerService', { ...c.customerService, intro: e.target.value })} /></Field>
                 <Field label="Support hours (optional)" hint="e.g. Mon–Sat, 9am – 6pm"><input className={inputCls} value={c.customerService.hours} onChange={(e) => set('customerService', { ...c.customerService, hours: e.target.value })} /></Field>
                 <p className="text-xs text-muted">Phone, WhatsApp and email shown on this page come from Settings → Store details.</p>

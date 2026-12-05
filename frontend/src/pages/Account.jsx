@@ -29,10 +29,10 @@ export default function Account() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12">
-      <SEO title="My Account — BuxTech" noindex />
+      <SEO title="My Account — Rekdot" noindex />
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
-          <h1 className="font-display text-3xl text-ink tracking-wide">MY ACCOUNT</h1>
+          <h1 className="font-display text-3xl text-ink">My account</h1>
           <p className="text-muted text-sm">{user.name} · {user.email}</p>
         </div>
         <button onClick={() => { logout(); navigate('/') }} className="border border-border text-muted px-4 py-2 rounded text-sm hover:text-ink hover:border-cyan">Log Out</button>
@@ -102,7 +102,7 @@ export default function Account() {
             <div className="h-1.5 bg-border rounded mt-2 overflow-hidden"><div className="h-full bg-cyan" style={{ width: `${next ? Math.min(100, (points / next) * 100) : 100}%` }} /></div>
           </div>
           <div className="border border-border rounded-xl p-6 bg-surface text-sm text-muted space-y-2">
-            <h3 className="text-ink font-medium text-base">How rewards work</h3>
+            <h3 className="text-ink font-medium text-[1rem]">How rewards work</h3>
             <p>• Earn <span className="text-cyan">1 point for every ₦1,000</span> you spend.</p>
             <p>• Each point is worth <span className="text-cyan">₦10</span> off at checkout.</p>
             <p>• Tick “Use my loyalty points” on the checkout page to redeem.</p>

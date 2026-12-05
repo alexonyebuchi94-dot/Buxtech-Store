@@ -44,7 +44,7 @@ export default function CompareBar() {
         <div className="fixed inset-0 z-[85] bg-black/70 backdrop-blur-sm flex items-center justify-center p-3" onClick={() => setOpen(false)} role="dialog" aria-modal="true" aria-label="Compare products">
           <div className="bg-surface border border-border rounded-xl w-full max-w-5xl max-h-[90vh] overflow-auto p-4 sm:p-6" onClick={(e) => e.stopPropagation()}>
             <div className="flex justify-between items-center mb-4">
-              <h2 className="font-display text-2xl text-ink">COMPARE PRODUCTS</h2>
+              <h2 className="font-display text-2xl text-ink">Compare products</h2>
               <button onClick={() => setOpen(false)} aria-label="Close" className="text-muted hover:text-cyan"><Close /></button>
             </div>
             <div className="overflow-x-auto">

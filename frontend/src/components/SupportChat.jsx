@@ -6,7 +6,7 @@ import { getOrder, stageLabel } from '../lib/orders.js'
 import { API_BASE, DEMO, naira } from '../lib/config.js'
 import { site } from '../lib/site.js'
 
-const HELLO = { from: 'bot', text: 'Hi, I’m BuxBot 🤖 — BuxTech’s AI assistant. Ask me about delivery, payment, returns, warranty or tracking an order. If I can’t solve it, I’ll hand you to a real person.' }
+const HELLO = { from: 'bot', text: 'Hi, I’m RekBot 🤖 — Rekdot’s AI assistant. Ask me about delivery, payment, returns, warranty or tracking an order. If I can’t solve it, I’ll hand you to a real person.' }
 const QUICK = ['Track my order', 'Delivery time', 'Return an item', 'Warranty', 'Talk to a human']
 
 // AI assistant first → human handoff when it can't help.
@@ -50,8 +50,8 @@ export default function SupportChat({ height = 'h-[26rem]' }) {
     return () => clearInterval(t)
   }, [])
 
-  const transcript = () => msgs.map((m) => `${m.from === 'user' ? 'Customer' : m.from === 'bot' ? 'BuxBot' : 'Agent'}: ${m.text}`).join('\n')
-  const waLink = () => `https://wa.me/${site.store.whatsapp}?text=${encodeURIComponent('Hello BuxTech, I need help.\n\n' + transcript().slice(-900))}`
+  const transcript = () => msgs.map((m) => `${m.from === 'user' ? 'Customer' : m.from === 'bot' ? 'RekBot' : 'Agent'}: ${m.text}`).join('\n')
+  const waLink = () => `https://wa.me/${site.store.whatsapp}?text=${encodeURIComponent('Hello Rekdot, I need help.\n\n' + transcript().slice(-900))}`
 
   function handoff(reason) {
     setHuman(true)
@@ -100,7 +100,7 @@ export default function SupportChat({ height = 'h-[26rem]' }) {
   return (
     <div className="flex flex-col border border-border rounded-xl bg-surface overflow-hidden">
       <div className="px-4 py-3 border-b border-border flex items-center justify-between">
-        <div className="flex items-center gap-2 text-sm text-ink"><span className="w-2 h-2 rounded-full bg-cyan pulse-dot" />{human ? 'Human support' : 'BuxBot · AI assistant'}</div>
+        <div className="flex items-center gap-2 text-sm text-ink"><span className="w-2 h-2 rounded-full bg-cyan pulse-dot" />{human ? 'Human support' : 'RekBot · AI assistant'}</div>
         {!human && <button onClick={() => handoff()} className="text-xs text-cyan hover:underline">Talk to a human</button>}
       </div>
       <div className={`${height} overflow-y-auto p-4 space-y-3`} aria-live="polite">
@@ -113,7 +113,7 @@ export default function SupportChat({ height = 'h-[26rem]' }) {
             </div>
           </div>
         ))}
-        {busy && <div className="text-xs text-muted">BuxBot is typing…</div>}
+        {busy && <div className="text-xs text-muted">RekBot is typing…</div>}
         <div ref={end} />
       </div>
       {!human && msgs.length < 3 && (

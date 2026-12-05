@@ -26,7 +26,7 @@ export default function AbandonedCartReminder() {
     <div className="fixed bottom-20 right-4 z-[75] max-w-xs bg-surface border border-cyan/40 rounded-xl shadow-glow p-4 reveal-up">
       <button onClick={() => setDismissed(true)} aria-label="Dismiss reminder" className="absolute top-2 right-3 text-muted hover:text-ink">✕</button>
       <div className="text-ink font-medium mb-1">You left something behind 👀</div>
-      <p className="text-muted text-sm mb-3">{items.length} item{items.length > 1 ? 's' : ''} ({naira(subtotal)}) waiting in your cart. Use <span className="text-cyan font-mono-price">BUX10</span> to save 10%.</p>
+      <p className="text-muted text-sm mb-3">{items.length} item{items.length > 1 ? 's' : ''} ({naira(subtotal)}) waiting in your cart. Use <span className="text-cyan font-mono-price">REKDOT10</span> to save 10%.</p>
       <Link to="/cart" onClick={() => setDismissed(true)} className="inline-block bg-cyan text-base text-sm font-semibold px-4 py-2 rounded">Complete my order</Link>
     </div>
   )
