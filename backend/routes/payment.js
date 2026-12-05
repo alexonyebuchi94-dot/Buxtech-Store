@@ -81,7 +81,7 @@ router.get('/verify/:reference', async (req, res) => {
       updatedOrder = await updateOrderStatus(order.id, success ? 'paid' : 'failed')
       if (success && !alreadyPaid) {
         sendOrderConfirmationEmail(updatedOrder)
-        sendSms(updatedOrder.customer?.phone, `BuxTech: payment received for order #${updatedOrder.id}. Total ₦${Number(updatedOrder.total).toLocaleString('en-NG')}. Track: ${process.env.FRONTEND_URL || ''}/orders`)
+        sendSms(updatedOrder.customer?.phone, `Rekdot: payment received for order #${updatedOrder.id}. Total ₦${Number(updatedOrder.total).toLocaleString('en-NG')}. Track: ${process.env.FRONTEND_URL || ''}/orders`)
       }
     }
 

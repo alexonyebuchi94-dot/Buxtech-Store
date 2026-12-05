@@ -65,7 +65,7 @@ router.post('/', async (req, res) => {
 
   if (method === 'pay-on-delivery') {
     sendOrderConfirmationEmail(order)
-    sendSms(order.customer.phone, `BuxTech: order #${order.id} confirmed. Total ₦${Number(order.total).toLocaleString('en-NG')} payable on delivery. Track: ${process.env.FRONTEND_URL || ''}/orders`)
+    sendSms(order.customer.phone, `Rekdot: order #${order.id} confirmed. Total ₦${Number(order.total).toLocaleString('en-NG')} payable on delivery. Track: ${process.env.FRONTEND_URL || ''}/orders`)
   }
 
   res.status(201).json(order)

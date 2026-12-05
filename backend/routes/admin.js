@@ -27,11 +27,11 @@ export async function bootstrapStaff() {
   console.log(`[admin] Created Super Admin "${username}" from ADMIN_PASSWORD`)
 }
 
-// The storefront mentions BUX10 / WELCOME5 — create them once so those codes work from day one.
+// The storefront mentions REKDOT10 / WELCOME5 — create them once so those codes work from day one.
 export async function seedPromosIfEmpty() {
   if ((await promosCol.all()).length > 0) return
   const base = { type: 'percent', minOrder: 0, expiresAt: '', usageLimit: 0, active: true, usageCount: 0, createdAt: new Date().toISOString() }
-  await promosCol.put({ ...base, id: 'BUX10', code: 'BUX10', value: 10 })
+  await promosCol.put({ ...base, id: 'REKDOT10', code: 'REKDOT10', value: 10 })
   await promosCol.put({ ...base, id: 'WELCOME5', code: 'WELCOME5', value: 5 })
 }
 
@@ -318,7 +318,7 @@ const chatAct = (fn) => [requirePerm('support'), async (req, res) => {
   if (out?.error) return res.status(400).json(out)
   res.json(await chatsCol.put({ ...c, ...out, updatedAt: new Date().toISOString() }))
 }]
-router.post('/chats/:id/takeover', ...chatAct((c, req) => ({ status: 'human', takenBy: req.admin.name, messages: [...c.messages, { from: 'agent', text: `${req.admin.name} from BuxTech support has joined the chat.`, at: new Date().toISOString() }] })))
+router.post('/chats/:id/takeover', ...chatAct((c, req) => ({ status: 'human', takenBy: req.admin.name, messages: [...c.messages, { from: 'agent', text: `${req.admin.name} from Rekdot support has joined the chat.`, at: new Date().toISOString() }] })))
 router.post('/chats/:id/reply', ...chatAct((c, req) => {
   const text = String(req.body.text || '').trim().slice(0, 1000)
   if (!text) return { error: 'Message is empty' }

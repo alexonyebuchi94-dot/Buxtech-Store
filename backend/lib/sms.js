@@ -15,7 +15,7 @@ export async function sendSms(phone, message) {
     await fetch('https://api.ng.termii.com/api/sms/send', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ to, from: process.env.TERMII_SENDER_ID || 'BuxTech', sms: message, type: 'plain', channel: 'generic', api_key: process.env.TERMII_API_KEY }),
+      body: JSON.stringify({ to, from: process.env.TERMII_SENDER_ID || 'Rekdot', sms: message, type: 'plain', channel: 'generic', api_key: process.env.TERMII_API_KEY }),
     })
   } catch (err) {
     console.error('[sms] failed:', err.message)
