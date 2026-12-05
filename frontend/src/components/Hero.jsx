@@ -55,7 +55,7 @@ export default function Hero() {
             <span className="h-1.5 w-1.5 rounded-full bg-cyan shadow-[0_0_12px_rgba(10,149,255,.8)]" />
             THE REKDOT COLLECTION
           </div>
-          <h1 className="font-display text-[2.65rem] leading-[1.04] tracking-tight text-ink sm:text-6xl xl:text-[4.5rem]">
+          <h1 className="hero-display text-[2.65rem] leading-[1.06] tracking-[-0.045em] text-ink sm:text-6xl xl:text-[4.5rem]">
             Technology<br className="hidden sm:block" /> that moves<br className="hidden sm:block" /> you forward.
           </h1>
           <RotatingWords className="mt-4" />
