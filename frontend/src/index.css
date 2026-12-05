@@ -103,3 +103,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
 .skeleton { background: linear-gradient(90deg, rgb(var(--c-surface)) 25%, rgb(var(--c-surface-hover)) 50%, rgb(var(--c-surface)) 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; }
 .no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { scrollbar-width: none; }
+
+/* Quiet editorial serif reserved for the landing-page statement. */
+.hero-serif {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
