@@ -160,3 +160,69 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   letter-spacing: -0.055em;
   text-wrap: balance;
 }
+
+/* Comprehensive light-theme correction for legacy dark-mode utility classes.
+   These overrides apply only to the light content canvas; fixed dark shells opt out. */
+:root[data-theme='light'] .text-white\/40,
+:root[data-theme='light'] .text-white\/30,
+:root[data-theme='light'] .text-white\/20,
+:root[data-theme='light'] .text-white\/10 { color: rgb(var(--c-muted)); }
+:root[data-theme='light'] .text-gray-100,
+:root[data-theme='light'] .text-gray-200,
+:root[data-theme='light'] .text-gray-300,
+:root[data-theme='light'] .text-slate-100,
+:root[data-theme='light'] .text-slate-200,
+:root[data-theme='light'] .text-slate-300,
+:root[data-theme='light'] .text-neutral-100,
+:root[data-theme='light'] .text-neutral-200,
+:root[data-theme='light'] .text-neutral-300 { color: rgb(var(--c-ink)); }
+:root[data-theme='light'] .text-gray-400,
+:root[data-theme='light'] .text-gray-500,
+:root[data-theme='light'] .text-slate-400,
+:root[data-theme='light'] .text-slate-500,
+:root[data-theme='light'] .text-neutral-400,
+:root[data-theme='light'] .text-neutral-500 { color: rgb(var(--c-muted)); }
+:root[data-theme='light'] .bg-black,
+:root[data-theme='light'] .bg-gray-950,
+:root[data-theme='light'] .bg-gray-900,
+:root[data-theme='light'] .bg-slate-950,
+:root[data-theme='light'] .bg-slate-900,
+:root[data-theme='light'] .bg-neutral-950,
+:root[data-theme='light'] .bg-neutral-900 { background-color: rgb(var(--c-surface)); }
+:root[data-theme='light'] .bg-gray-800,
+:root[data-theme='light'] .bg-slate-800,
+:root[data-theme='light'] .bg-neutral-800 { background-color: rgb(var(--c-surface-hover)); }
+:root[data-theme='light'] .border-white\/10,
+:root[data-theme='light'] .border-white\/20,
+:root[data-theme='light'] .border-gray-700,
+:root[data-theme='light'] .border-gray-800,
+:root[data-theme='light'] .border-slate-700,
+:root[data-theme='light'] .border-slate-800,
+:root[data-theme='light'] .border-neutral-700,
+:root[data-theme='light'] .border-neutral-800 { border-color: rgb(var(--c-border)); }
+/* Dark shell retains its original palette regardless of the selected theme. */
+:root[data-theme='light'] .dark-scope .text-gray-100,
+:root[data-theme='light'] .dark-scope .text-gray-200,
+:root[data-theme='light'] .dark-scope .text-gray-300,
+:root[data-theme='light'] .dark-scope .text-slate-100,
+:root[data-theme='light'] .dark-scope .text-slate-200,
+:root[data-theme='light'] .dark-scope .text-slate-300,
+:root[data-theme='light'] .dark-scope .text-neutral-100,
+:root[data-theme='light'] .dark-scope .text-neutral-200,
+:root[data-theme='light'] .dark-scope .text-neutral-300 { color: rgb(235 235 232); }
+:root[data-theme='light'] .dark-scope .text-gray-400,
+:root[data-theme='light'] .dark-scope .text-gray-500,
+:root[data-theme='light'] .dark-scope .text-slate-400,
+:root[data-theme='light'] .dark-scope .text-slate-500,
+:root[data-theme='light'] .dark-scope .text-neutral-400,
+:root[data-theme='light'] .dark-scope .text-neutral-500 { color: rgb(153 160 168); }
+:root[data-theme='light'] .dark-scope .bg-black,
+:root[data-theme='light'] .dark-scope .bg-gray-950,
+:root[data-theme='light'] .dark-scope .bg-gray-900,
+:root[data-theme='light'] .dark-scope .bg-slate-950,
+:root[data-theme='light'] .dark-scope .bg-slate-900,
+:root[data-theme='light'] .dark-scope .bg-neutral-950,
+:root[data-theme='light'] .dark-scope .bg-neutral-900 { background-color: rgb(14 17 22); }
+:root[data-theme='light'] .dark-scope .bg-gray-800,
+:root[data-theme='light'] .dark-scope .bg-slate-800,
+:root[data-theme='light'] .dark-scope .bg-neutral-800 { background-color: rgb(29 34 42); }
