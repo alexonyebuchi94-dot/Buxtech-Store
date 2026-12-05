@@ -54,7 +54,7 @@ body {
 }
 :root[data-theme='light'] .hero-display {
   color: rgb(var(--c-premium-blue));
-  font-weight: 650;
+  font-weight: 500;
   letter-spacing: -0.04em;
 }
 :root[data-theme='light'] .hero-serif { color: rgb(var(--c-premium-blue)); }
@@ -97,7 +97,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 .hero-display {
   font-family: 'Manrope', 'Plus Jakarta Sans', sans-serif;
-  font-weight: 750;
+  font-weight: 500;
   letter-spacing: -0.045em;
   text-wrap: balance;
 }
