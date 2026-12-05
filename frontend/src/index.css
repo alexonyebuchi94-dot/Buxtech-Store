@@ -11,7 +11,9 @@
 }
 :root[data-theme='light'] {
   --c-base: 247 246 243; --c-surface: 253 252 249; --c-surface-hover: 239 237 232; --c-border: 221 218 210;
-  --c-cyan: 57 112 181; --c-violet: 76 94 163; --c-ink:  30 36 44; --c-muted: 111 113 116;
+  /* Premium sapphire, used for meaningful emphasis and typographic accents */
+  --c-cyan: 35 83 153; --c-violet: 55 75 139; --c-ink: 30 36 44; --c-muted: 91 98 109;
+  --c-premium-blue: 25 67 132;
   color-scheme: light;
 }
 /* Header, footer and the promo bar stay dark in both themes (the logo is made for dark) */
@@ -30,6 +32,43 @@ body {
   transition: background-color .25s ease, color .25s ease;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
+
+/* Light mode is an editorial, blue-led premium system—not generic gray UI. */
+:root[data-theme='light'] body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  letter-spacing: -0.008em;
+}
+:root[data-theme='light'] h1,
+:root[data-theme='light'] h2,
+:root[data-theme='light'] h3,
+:root[data-theme='light'] h4 {
+  color: rgb(var(--c-premium-blue));
+  letter-spacing: -0.028em;
+  line-height: 1.16;
+}
+:root[data-theme='light'] .font-display {
+  color: rgb(var(--c-premium-blue));
+  font-weight: 650;
+  letter-spacing: -0.028em;
+}
+:root[data-theme='light'] .hero-display {
+  color: rgb(var(--c-premium-blue));
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+:root[data-theme='light'] .hero-serif {
+  color: rgb(var(--c-premium-blue));
+}
+:root[data-theme='light'] .font-mono-price {
+  color: rgb(var(--c-premium-blue));
+  font-weight: 600;
+}
+/* Reduce the heavy utility weights in light mode for a more tailored finish. */
+:root[data-theme='light'] .font-black { font-weight: 700; }
+:root[data-theme='light'] .font-extrabold { font-weight: 650; }
+:root[data-theme='light'] .font-bold { font-weight: 600; }
+:root[data-theme='light'] .font-semibold { font-weight: 550; }
 
 ::selection { background: rgb(var(--c-cyan) / .7); color: #10151b; }
 
@@ -70,6 +109,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
 }
 .glow-card:hover { border-color: rgb(var(--c-cyan) / .48); box-shadow: 0 12px 28px rgba(0, 0, 0, .16); transform: translateY(-2px); }
+:root[data-theme='light'] .glow-card {
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(25, 32, 43, .025);
+}
+:root[data-theme='light'] .glow-card:hover {
+  border-color: rgb(var(--c-cyan) / .42);
+  box-shadow: 0 12px 26px rgba(25, 45, 75, .075);
+}
 
 /* Effects from the old look, kept as no-ops so existing pages keep working */
 .circuit-grid, .orb-drift-1, .orb-drift-2, .scan-line, .pulse-glow, .float-slow, .tilt-card { animation: none; }
