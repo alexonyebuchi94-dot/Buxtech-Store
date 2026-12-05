@@ -7,19 +7,40 @@ import RotatingWords from './RotatingWords.jsx'
 
 const assurances = ['Brand new and sealed', '1-year warranty', 'Tracked delivery across Nigeria']
 
-function Tile({ cat, info, className = '', large = false }) {
+function Tile({ cat, info, className = '', large = false, index = '01' }) {
   return (
-    <Link to={`/shop?category=${cat.slug}`} className={`group relative min-h-0 overflow-hidden rounded-2xl border border-white/10 bg-surface shadow-[0_18px_50px_rgba(0,0,0,.22)] ${className}`}>
-      {info?.image && (
-        <img src={info.image} alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]" />
+    <Link
+      to={`/shop?category=${cat.slug}`}
+      className={`group relative isolate min-h-0 overflow-hidden rounded-[1.6rem] border border-white/[.11] bg-[linear-gradient(145deg,#111c30_0%,#080e1a_58%,#060a12_100%)] shadow-[0_24px_65px_rgba(0,0,0,.34)] transition duration-500 hover:-translate-y-1 hover:border-cyan/45 hover:shadow-[0_30px_75px_rgba(0,0,0,.48)] ${className}`}
+    >
+      <div aria-hidden className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-cyan/[.12] blur-[65px] transition duration-700 group-hover:bg-cyan/[.2]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,.055),transparent_38%,rgba(10,149,255,.035))]" />
+      {info?.image ? (
+        <img
+          src={info.image}
+          alt=""
+          loading="lazy"
+          className={`absolute inset-x-3 top-3 h-[calc(100%-7.5rem)] w-[calc(100%-1.5rem)] object-contain p-2 drop-shadow-[0_22px_28px_rgba(0,0,0,.38)] transition-transform duration-700 ease-out group-hover:scale-[1.045] ${large ? 'sm:inset-x-5 sm:top-5 sm:h-[calc(100%-9rem)] sm:w-[calc(100%-2.5rem)] sm:p-4' : ''}`}
+        />
+      ) : (
+        <div aria-hidden className="absolute inset-x-5 top-8 h-[58%] rounded-full bg-cyan/[.06] blur-2xl" />
       )}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#050914]/95 via-[#050914]/20 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 lg:p-6 text-white">
-        <div className={`font-display ${large ? 'text-2xl sm:text-3xl lg:text-4xl' : 'text-base sm:text-lg lg:text-xl'}`}>{cat.name}</div>
-        {info?.from != null && <div className="mt-1 text-xs sm:text-sm text-white/80">From {naira(info.from)}</div>}
-        <div className="mt-2 inline-flex items-center gap-2 text-[11px] sm:text-xs font-semibold tracking-wide text-white/80 transition-colors group-hover:text-white">EXPLORE <span aria-hidden>↗</span></div>
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#060b15] via-[#060b15]/95 to-transparent" />
+      <div className="absolute left-4 top-4 flex items-center gap-2 sm:left-5 sm:top-5">
+        <span className="h-px w-5 bg-cyan/80" />
+        <span className="text-[9px] font-semibold tracking-[.22em] text-white/55">REKDOT / {index}</span>
       </div>
-      <div aria-hidden className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/10 transition group-hover:ring-cyan/60" />
+      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:p-5 lg:p-6">
+        <div className="min-w-0">
+          <div className={`font-display leading-tight tracking-[-.025em] text-white ${large ? 'text-2xl sm:text-3xl lg:text-4xl' : 'text-base sm:text-lg lg:text-xl'}`}>{cat.name}</div>
+          {info?.from != null && <div className="mt-1.5 text-[11px] font-medium text-white/55 sm:text-xs">From {naira(info.from)}</div>}
+          <div className="mt-2.5 text-[9px] font-bold tracking-[.2em] text-cyan/90 transition-colors group-hover:text-white sm:text-[10px]">EXPLORE COLLECTION</div>
+        </div>
+        <span className="mb-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/15 bg-white/[.06] text-white/80 transition duration-300 group-hover:border-cyan/60 group-hover:bg-cyan group-hover:text-[#06101d]">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><path d="M7 17 17 7M7 7h10v10" /></svg>
+        </span>
+      </div>
+      <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[1.6rem] ring-1 ring-inset ring-white/[.06]" />
     </Link>
   )
 }
@@ -78,12 +99,12 @@ export default function Hero() {
 
         <div className="relative">
           <div aria-hidden className="absolute -inset-3 rounded-[2rem] border border-white/5 bg-white/[.015] sm:-inset-4" />
-          <div className="relative grid h-[430px] grid-cols-[1.08fr_.92fr] gap-3 sm:h-[520px] sm:gap-4 lg:h-[590px]">
-            {a && <Tile cat={a} info={info[a.slug]} large />}
+          <div className="relative grid h-[500px] grid-cols-[1.08fr_.92fr] gap-3 sm:h-[590px] sm:gap-4 lg:h-[650px]">
+            {a && <Tile cat={a} info={info[a.slug]} large index="01" />}
             <div className="grid min-h-0 grid-rows-3 gap-3 sm:gap-4">
-              {b && <Tile cat={b} info={info[b.slug]} />}
-              {c && <Tile cat={c} info={info[c.slug]} />}
-              {d && <Tile cat={d} info={info[d.slug]} />}
+              {b && <Tile cat={b} info={info[b.slug]} index="02" />}
+              {c && <Tile cat={c} info={info[c.slug]} index="03" />}
+              {d && <Tile cat={d} info={info[d.slug]} index="04" />}
             </div>
           </div>
           <div className="pointer-events-none absolute -bottom-5 right-5 hidden rounded-xl border border-white/10 bg-[#080f1d]/90 px-4 py-3 shadow-2xl backdrop-blur sm:block">
